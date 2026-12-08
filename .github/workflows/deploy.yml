@@ -32,11 +32,11 @@ jobs:
       - name: Extract portfolio source archive (first run only)
         shell: bash
         run: |
-          if [ -f portfolio-source.zip ]; then
+          if [ -f portfolio-source-ready.zip ]; then
             mkdir -p .portfolio-bootstrap
-            unzip -q portfolio-source.zip -d .portfolio-bootstrap
+            unzip -q portfolio-source-ready.zip -d .portfolio-bootstrap
             cp -a .portfolio-bootstrap/. .
-            rm -rf .portfolio-bootstrap portfolio-source.zip
+            rm -rf .portfolio-bootstrap portfolio-source-ready.zip
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
