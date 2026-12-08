@@ -1,0 +1,81 @@
+name: Build and deploy portfolio
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages_project:
+        description: Cloudflare Pages project name
+        required: true
+        default: mohammed-al-ghoul-portfolio
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PAGES_PROJECT: ${{ inputs.pages_project }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract portfolio source archive (first run only)
+        shell: bash
+        run: |
+          if [ -f portfolio-source.zip ]; then
+            mkdir -p .portfolio-bootstrap
+            unzip -q portfolio-source.zip -d .portfolio-bootstrap
+            cp -a .portfolio-bootstrap/. .
+            rm -rf .portfolio-bootstrap portfolio-source.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: bootstrap portfolio source"
+              git push
+            fi
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build static website
+        run: npm run build
+
+      - name: Validate Cloudflare credentials
+        shell: bash
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID repository secret"; exit 1; }
+          test -n "$CF_PAGES_PROJECT" || { echo "Missing Pages project name"; exit 1; }
+
+      - name: Create Pages project if needed
+        shell: bash
+        run: |
+          npx wrangler pages project list --json > /tmp/pages-projects.json
+          if node -e 'const fs=require("fs"); const raw=JSON.parse(fs.readFileSync("/tmp/pages-projects.json","utf8")); const rows=Array.isArray(raw)?raw:(raw.result||raw.projects||[]); process.exit(rows.some((item)=>item.name===process.env.CF_PAGES_PROJECT)?0:1)'; then
+            echo "Cloudflare Pages project already exists."
+          else
+            npx wrangler pages project create "$CF_PAGES_PROJECT" --production-branch main
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler pages deploy dist --project-name "$CF_PAGES_PROJECT" --branch main --commit-message "Portfolio deployment $GITHUB_SHA"
+
+      - name: Publish deployment URL
+        run: echo "Production URL: https://${CF_PAGES_PROJECT}.pages.dev" >> "$GITHUB_STEP_SUMMARY"
