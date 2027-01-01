@@ -2,6 +2,8 @@
 name: Build and deploy portfolio
 
 on:
+  push:
+    branches: [portfolio-publish]
   workflow_dispatch:
     inputs:
       pages_project:
@@ -24,7 +26,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CF_PAGES_PROJECT: ${{ inputs.pages_project }}
+      CF_PAGES_PROJECT: ${{ inputs.pages_project || 'mohammed-al-ghoul-portfolio' }}
 
     steps:
       - name: Check out repository

@@ -1,11 +1,12 @@
 export const translations = {
   en: {
-    nav: { work: 'Selected work', expertise: 'Expertise', about: 'About', contact: 'Contact', menu: 'Open navigation', switch: 'AR' },
+    nav: { mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', brandLabel: 'Mohammed Alghoul home', work: 'Selected work', expertise: 'Expertise', about: 'About', contact: 'Contact', menu: 'Open navigation', switch: 'AR', home: 'Back to home', notFound: 'Page not found' },
     hero: {
+      name: 'Mohammed Alghoul',
       eyebrow: 'SOFTWARE ENGINEER  /  PRODUCT BUILDER',
       line1: 'I build systems',
       highlight: 'that work for you.',
-      body: 'From software products to intelligent workflows, I turn repetitive work into reliable systems — designed around real problems and built to keep working.',
+      body: 'I build software products, AI agents and automation for real business workflows.',
       primary: 'Explore selected work',
       secondary: "Let's talk",
       location: 'Based in Palestine · Working worldwide',
@@ -16,7 +17,7 @@ export const translations = {
       line1: 'Less repetition.',
       line2: 'More room for',
       highlight: 'meaningful work.',
-      body: 'Technology should remove friction, not add another layer of it. I focus on the logic behind the interface: the decisions, states and workflows that make a product useful in the real world.'
+      body: 'I start with how the work gets done. That shapes the decisions, data and workflows behind the interface.'
     },
     work: {
       eyebrow: 'SELECTED WORK',
@@ -26,7 +27,8 @@ export const translations = {
       view: 'View case study',
       live: 'Deployed',
       building: 'In progress',
-      all: 'View all projects'
+      all: 'View all projects',
+      catalogue: 'Projects'
     },
     expertise: {
       eyebrow: 'WHAT I BUILD',
@@ -54,8 +56,9 @@ export const translations = {
       eyebrow: 'A LITTLE ABOUT ME',
       title: 'Engineer by craft.',
       highlight: 'Builder by instinct.',
-      body: 'I am Mohammed Alghoul, a software engineer interested in the space between software, automation and useful products. I care about understanding how work happens, designing systems around it, and being honest about what is shipped, tested and still in progress.',
-      signature: 'Build with intent. Ship with integrity.'
+      body: 'I’m Mohammed Alghoul, a software engineer and product builder from Gaza. I design and build software, SaaS products and intelligent workflows around how people actually work.',
+      autoone: 'I co-founded Autoone, where we build AI agents, automation and custom systems for businesses and organizations.',
+      visit: 'Visit Autoone'
     },
     contact: {
       eyebrow: 'HAVE A PROBLEM WORTH SOLVING?',
@@ -64,79 +67,86 @@ export const translations = {
       body: 'Have a product idea, a workflow that needs simplifying, or a system you want to bring to life? I would like to hear about it.',
       instagram: 'Instagram',
       github: 'GitHub',
-      start: 'Start a conversation'
+      linkedin: 'LinkedIn',
+      email: 'Email',
+      start: 'Chat on WhatsApp'
     },
-    footer: { line: 'Designed with intent. Built to keep working.', rights: 'All rights reserved.' },
-    detail: { back: 'Back to all work', overview: 'OVERVIEW', stack: 'TOOLS & SYSTEMS', problem: 'The challenge', approach: 'The approach', outcome: 'Outcome / status', next: 'Next project', note: 'A note on this case study' }
+    footer: { line: 'Designed with intent. Built to keep working.', rights: 'All rights reserved.', top: 'Back to top ↑' },
+    detail: { concept: 'Concept artwork', noteLabel: 'Note', back: 'Back to all work', overview: 'OVERVIEW', stack: 'TOOLS & SYSTEMS', problem: 'The challenge', approach: 'The approach', outcome: 'Outcome / status', next: 'Next project', note: 'A note on this case study' }
   },
   ar: {
-    nav: { work: '\u0627\u0644\u0623\u0639\u0645\u0627\u0644', expertise: '\u0645\u062c\u0627\u0644\u0627\u062a\u064a', about: '\u0645\u0646 \u0623\u0646\u0627', contact: '\u062a\u0648\u0627\u0635\u0644', menu: '\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629', switch: 'EN' },
+    nav: { mainLabel: 'التنقل الرئيسي', mobileLabel: 'قائمة التنقل', brandLabel: 'الصفحة الرئيسية لمحمد الغول', work: 'الأعمال', expertise: 'مجالاتي', about: 'من أنا', contact: 'تواصل', menu: 'فتح القائمة', switch: 'EN', home: 'العودة للرئيسية', notFound: 'الصفحة غير موجودة' },
     hero: {
-      eyebrow: '\u0645\u0647\u0646\u062f\u0633 \u0628\u0631\u0645\u062c\u064a\u0627\u062a  /  \u0628\u0627\u0646\u064a \u0645\u0646\u062a\u062c\u0627\u062a',
-      line1: '\u0623\u0628\u0646\u064a \u0623\u0646\u0638\u0645\u0629',
-      highlight: '\u062a\u0634\u062a\u063a\u0644 \u0628\u062f\u0627\u0644\u0643.',
-      body: '\u0645\u0646 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0629 \u0625\u0644\u0649 \u0633\u064a\u0631\u0627\u062a \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0630\u0643\u064a\u0629\u060c \u0623\u062d\u0648\u0651\u0644 \u0627\u0644\u0645\u0647\u0627\u0645 \u0627\u0644\u0645\u062a\u0643\u0631\u0631\u0629 \u0625\u0644\u0649 \u0623\u0646\u0638\u0645\u0629 \u0645\u0648\u062b\u0648\u0642\u0629\u060c \u062a\u0646\u0637\u0644\u0642 \u0645\u0646 \u0645\u0634\u0627\u0643\u0644 \u062d\u0642\u064a\u0642\u064a\u0629 \u0648\u062a\u0635\u0645\u0645 \u0644\u062a\u0633\u062a\u0645\u0631 \u0641\u064a \u0627\u0644\u0639\u0645\u0644.',
-      primary: '\u0627\u0633\u062a\u0643\u0634\u0641 \u0623\u0628\u0631\u0632 \u0623\u0639\u0645\u0627\u0644\u064a',
-      secondary: '\u0644\u0646\u062a\u062d\u062f\u062b',
-      location: '\u0641\u0644\u0633\u0637\u064a\u0646 · \u0623\u0639\u0645\u0644 \u0645\u0639 \u0627\u0644\u0639\u0627\u0644\u0645',
-      scroll: '\u0627\u0633\u062d\u0628 \u0644\u0644\u0627\u0643\u062a\u0634\u0627\u0641'
+      name: 'محمد الغول',
+      eyebrow: 'مهندس برمجيات  /  باني منتجات',
+      line1: 'أبني أنظمة',
+      highlight: 'تشتغل بدالك.',
+      body: 'أطوّر منتجات برمجية ووكلاء ذكاء اصطناعي وأتمتة تناسب طريقة عملك.',
+      primary: 'استكشف أبرز أعمالي',
+      secondary: 'لنتحدث',
+      location: 'فلسطين · أعمل مع العالم',
+      scroll: 'اسحب للاكتشاف'
     },
     intro: {
-      eyebrow: '\u0643\u064a\u0641 \u0623\u0641\u0643\u0631',
-      line1: '\u062a\u0643\u0631\u0627\u0631 \u0623\u0642\u0644.',
-      line2: '\u0648\u0645\u0633\u0627\u062d\u0629 \u0623\u0643\u0628\u0631 \u0644\u0640',
-      highlight: '\u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u0647\u0645.',
-      body: '\u0627\u0644\u062a\u0642\u0646\u064a\u0629 \u0645\u0641\u062a\u0631\u0636 \u062a\u0632\u064a\u0644 \u0627\u0644\u0639\u0648\u0627\u0626\u0642\u060c \u0644\u0627 \u0623\u0646 \u062a\u0636\u064a\u0641 \u0637\u0628\u0642\u0629 \u062c\u062f\u064a\u062f\u0629 \u0645\u0646\u0647\u0627. \u0623\u0647\u062a\u0645 \u0628\u0627\u0644\u0645\u0646\u0637\u0642 \u062e\u0644\u0641 \u0627\u0644\u0648\u0627\u062c\u0647\u0629: \u0627\u0644\u0642\u0631\u0627\u0631\u0627\u062a\u060c \u0648\u0627\u0644\u062d\u0627\u0644\u0627\u062a\u060c \u0648\u0633\u064a\u0631\u0627\u062a \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u062a\u064a \u062a\u062c\u0639\u0644 \u0627\u0644\u0645\u0646\u062a\u062c \u0645\u0641\u064a\u062f\u064b\u0627 \u0641\u064a \u0627\u0644\u0648\u0627\u0642\u0639.'
+      eyebrow: 'كيف أفكر',
+      line1: 'تكرار أقل.',
+      line2: 'ومساحة أكبر لـ',
+      highlight: 'العمل المهم.',
+      body: 'التقنية مفترض تزيل العوائق، لا أن تضيف طبقة جديدة منها. أهتم بالمنطق خلف الواجهة: القرارات، والحالات، وسيرات العمل التي تجعل المنتج مفيدًا في الواقع.'
     },
     work: {
-      eyebrow: '\u0645\u0646 \u0623\u0639\u0645\u0627\u0644\u064a',
-      title: '\u0645\u0646\u062a\u062c\u0627\u062a \u062a\u062d\u0644',
-      highlight: '\u0645\u0634\u0627\u0643\u0644 \u062d\u0642\u064a\u0642\u064a\u0629.',
-      intro: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0645\u0646 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u0648\u0627\u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u062a\u064a \u0635\u0645\u0645\u062a\u0647\u0627 \u0623\u0648 \u0637\u0648\u0651\u0631\u062a\u0647\u0627 \u0623\u0648 \u0627\u062e\u062a\u0628\u0631\u062a\u0647\u0627 \u0641\u064a \u0627\u0644\u0648\u0627\u0642\u0639.',
-      view: '\u0627\u0643\u062a\u0634\u0641 \u062f\u0631\u0627\u0633\u0629 \u0627\u0644\u0645\u0634\u0631\u0648\u0639',
-      live: '\u0645\u0646\u0634\u0648\u0631',
-      building: '\u0642\u064a\u062f \u0627\u0644\u062a\u0637\u0648\u064a\u0631',
-      all: '\u0627\u0633\u062a\u0639\u0631\u0636 \u0643\u0644 \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639'
+      eyebrow: 'من أعمالي',
+      title: 'منتجات تحل',
+      highlight: 'مشاكل حقيقية.',
+      intro: 'مجموعة من المنتجات والأنظمة التي صممتها أو طوّرتها أو اختبرتها في الواقع.',
+      view: 'اكتشف دراسة المشروع',
+      live: 'منشور',
+      building: 'قيد التطوير',
+      all: 'استعرض كل المشاريع',
+      catalogue: 'المشاريع'
     },
     expertise: {
-      eyebrow: '\u0645\u0627\u0630\u0627 \u0623\u0628\u0646\u064a',
-      title: '\u0645\u0646 \u0627\u0644\u0641\u0643\u0631\u0629 \u0625\u0644\u0649',
-      highlight: '\u0646\u0638\u0627\u0645 \u064a\u0639\u0645\u0644.',
+      eyebrow: 'ماذا أبني',
+      title: 'من الفكرة إلى',
+      highlight: 'نظام يعمل.',
       items: [
-        { title: '\u0645\u0646\u062a\u062c\u0627\u062a \u0628\u0631\u0645\u062c\u064a\u0629', text: '\u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0648\u0623\u062f\u0648\u0627\u062a \u0648\u064a\u0628 \u0645\u0635\u0645\u0645\u0629 \u062d\u0648\u0644 \u0627\u062d\u062a\u064a\u0627\u062c\u0627\u062a \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629.' },
-        { title: 'AI Agents', text: '\u0645\u0633\u0627\u0639\u062f\u0648\u0646 \u064a\u0641\u0647\u0645\u0648\u0646 \u0627\u0644\u0633\u064a\u0627\u0642 \u0648\u064a\u0646\u0641\u0630\u0648\u0646 \u0625\u062c\u0631\u0627\u0621\u0627\u062a \u0645\u062d\u062f\u062f\u0629 \u0648\u0645\u0641\u064a\u062f\u0629.' },
-        { title: '\u0627\u0644\u0623\u062a\u0645\u062a\u0629', text: '\u0633\u064a\u0631\u0627\u062a \u0639\u0645\u0644 \u0645\u062a\u0631\u0627\u0628\u0637\u0629 \u062a\u0642\u0644\u0644 \u0627\u0644\u062a\u062f\u062e\u0644 \u0627\u0644\u064a\u062f\u0648\u064a \u0648\u0627\u0644\u0645\u0647\u0627\u0645 \u0627\u0644\u0645\u062a\u0643\u0631\u0631\u0629.' },
-        { title: 'SaaS Systems', text: '\u0623\u0633\u0633 \u0645\u0646\u062a\u062c\u0627\u062a \u062a\u0631\u0627\u0639\u064a \u0648\u0636\u0648\u062d \u0627\u0644\u062d\u0627\u0644\u0627\u062a \u0648\u0627\u0644\u0623\u0645\u0627\u0646 \u0648\u0627\u0644\u0642\u0627\u0628\u0644\u064a\u0629 \u0644\u0644\u0646\u0645\u0648.' }
+        { title: 'منتجات برمجية', text: 'تطبيقات وأدوات ويب مصممة حول احتياجات المستخدم الحقيقية.' },
+        { title: 'AI Agents', text: 'مساعدون يفهمون السياق وينفذون إجراءات محددة ومفيدة.' },
+        { title: 'الأتمتة', text: 'سيرات عمل مترابطة تقلل التدخل اليدوي والمهام المتكررة.' },
+        { title: 'SaaS Systems', text: 'أسس منتجات تراعي وضوح الحالات والأمان والقابلية للنمو.' }
       ]
     },
     process: {
-      eyebrow: '\u0643\u064a\u0641 \u0623\u0639\u0645\u0644',
-      title: '\u0648\u0636\u0648\u062d \u0642\u0628\u0644',
-      highlight: '\u0627\u0644\u062a\u0639\u0642\u064a\u062f.',
+      eyebrow: 'كيف أعمل',
+      title: 'وضوح قبل',
+      highlight: 'التعقيد.',
       steps: [
-        { number: '01', title: '\u0627\u0644\u0641\u0647\u0645', text: '\u0646\u0628\u062f\u0623 \u0628\u0627\u0644\u0645\u0634\u0643\u0644\u0629 \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629\u060c \u0648\u0627\u0644\u0623\u0634\u062e\u0627\u0635\u060c \u0648\u0627\u0644\u0642\u064a\u0648\u062f.' },
-        { number: '02', title: '\u0627\u0644\u062a\u0635\u0645\u064a\u0645', text: '\u0646\u0631\u0633\u0645 \u0633\u064a\u0631 \u0627\u0644\u0639\u0645\u0644 \u0648\u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u062d\u062f\u0648\u062f \u0627\u0644\u0646\u0638\u0627\u0645 \u0642\u0628\u0644 \u0627\u0644\u0628\u0646\u0627\u0621.' },
-        { number: '03', title: '\u0627\u0644\u062a\u0646\u0641\u064a\u0630', text: '\u0646\u0646\u062c\u0632 \u0628\u062e\u0637\u0648\u0627\u062a \u0645\u0631\u0643\u0632\u0629\u060c \u0648\u0646\u062e\u062a\u0628\u0631 \u0627\u0644\u0641\u0631\u0636\u064a\u0627\u062a \u0648\u0627\u0644\u062d\u0627\u0644\u0627\u062a \u0627\u0644\u062d\u062f\u064a\u0629.' },
-        { number: '04', title: '\u0627\u0644\u062a\u062d\u0633\u064a\u0646', text: '\u0646\u0642\u064a\u0633 \u0645\u0627 \u064a\u0647\u0645\u060c \u0648\u0646\u062a\u0639\u0644\u0645 \u0645\u0646 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645\u060c \u0648\u0646\u0637\u0648\u0651\u0631 \u0627\u0644\u0645\u0646\u062a\u062c.' }
+        { number: '01', title: 'الفهم', text: 'نبدأ بالمشكلة الحقيقية، والأشخاص، والقيود.' },
+        { number: '02', title: 'التصميم', text: 'نرسم سير العمل والبيانات وحدود النظام قبل البناء.' },
+        { number: '03', title: 'التنفيذ', text: 'ننجز بخطوات مركزة، ونختبر الفرضيات والحالات الحدية.' },
+        { number: '04', title: 'التحسين', text: 'نقيس ما يهم، ونتعلم من الاستخدام، ونطوّر المنتج.' }
       ]
     },
     about: {
-      eyebrow: '\u0646\u0628\u0630\u0629 \u0639\u0646\u064a',
-      title: '\u0645\u0647\u0646\u062f\u0633 \u0628\u0627\u0644\u062d\u0631\u0641\u0629.',
-      highlight: '\u0648\u0628\u0627\u0646\u064a \u0645\u0646\u062a\u062c\u0627\u062a \u0628\u0627\u0644\u0641\u0637\u0631\u0629.',
-      body: '\u0623\u0646\u0627 \u0645\u062d\u0645\u062f \u0627\u0644\u063a\u0648\u0644\u060c \u0645\u0647\u0646\u062f\u0633 \u0628\u0631\u0645\u062c\u064a\u0627\u062a \u0623\u0647\u062a\u0645 \u0628\u0627\u0644\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u062a\u064a \u062a\u062c\u0645\u0639 \u0628\u064a\u0646 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a \u0648\u0627\u0644\u0623\u062a\u0645\u062a\u0629 \u0648\u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u0627\u0644\u0645\u0641\u064a\u062f\u0629. \u0623\u0647\u062a\u0645 \u0628\u0641\u0647\u0645 \u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u0639\u0645\u0644\u060c \u0648\u062a\u0635\u0645\u064a\u0645 \u0623\u0646\u0638\u0645\u0629 \u062a\u0646\u0627\u0633\u0628\u0647\u0627\u060c \u0648\u0627\u0644\u062f\u0642\u0629 \u0641\u064a \u0648\u0635\u0641 \u0645\u0627 \u062a\u0645 \u0625\u0637\u0644\u0627\u0642\u0647 \u0648\u0627\u062e\u062a\u0628\u0627\u0631\u0647 \u0648\u0645\u0627 \u0644\u0627 \u064a\u0632\u0627\u0644 \u0642\u064a\u062f \u0627\u0644\u0639\u0645\u0644.',
-      signature: '\u0627\u0628\u0646\u0650 \u0628\u0647\u062f\u0641. \u0648\u0623\u0637\u0644\u0642 \u0628\u0645\u0635\u062f\u0627\u0642\u064a\u0629.'
+      eyebrow: 'نبذة عني',
+      title: 'مهندس بالحرفة.',
+      highlight: 'وباني منتجات بالفطرة.',
+      body: 'أنا محمد الغول، مهندس برمجيات ومطوّر منتجات من غزة. أصمّم وأبني تطبيقات ومنتجات SaaS وأنظمة ذكية تناسب طريقة عمل الناس على أرض الواقع.',
+      autoone: 'شاركت في تأسيس Autoone، حيث نبني وكلاء ذكاء اصطناعي وحلول أتمتة وأنظمة مخصصة للشركات والمؤسسات.',
+      visit: 'زيارة Autoone'
     },
     contact: {
-      eyebrow: '\u0647\u0644 \u0644\u062f\u064a\u0643 \u0645\u0634\u0643\u0644\u0629 \u062a\u0633\u062a\u062d\u0642 \u062d\u0644\u064b\u0627\u061f',
-      title: '\u062f\u0639\u0646\u0627 \u0646\u0628\u0646\u064a',
-      highlight: '\u0634\u064a\u0626\u064b\u0627 \u0645\u0641\u064a\u062f\u064b\u0627.',
-      body: '\u0644\u062f\u064a\u0643 \u0641\u0643\u0631\u0629 \u0645\u0646\u062a\u062c\u060c \u0623\u0648 \u0633\u064a\u0631 \u0639\u0645\u0644 \u062a\u062d\u062a\u0627\u062c \u0625\u0644\u0649 \u062a\u0628\u0633\u064a\u0637\u060c \u0623\u0648 \u0646\u0638\u0627\u0645 \u062a\u0631\u064a\u062f \u062a\u062d\u0648\u064a\u0644\u0647 \u0644\u0648\u0627\u0642\u0639\u061f \u064a\u0633\u0639\u062f\u0646\u064a \u0623\u0633\u0645\u0639 \u0645\u0646\u0643.',
-      instagram: '\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645',
+      eyebrow: 'هل لديك مشكلة تستحق حلًا؟',
+      title: 'دعنا نبني',
+      highlight: 'شيئًا مفيدًا.',
+      body: 'لديك فكرة منتج، أو سير عمل تحتاج إلى تبسيط، أو نظام تريد تحويله لواقع؟ يسعدني أسمع منك.',
+      instagram: 'إنستغرام',
       github: 'GitHub',
-      start: '\u0627\u0628\u062f\u0623 \u0645\u062d\u0627\u062f\u062b\u0629'
+      linkedin: 'LinkedIn',
+      email: 'البريد الإلكتروني',
+      start: 'راسلني على واتساب'
     },
-    footer: { line: '\u0628\u0646\u0627\u0621 \u0628\u0647\u062f\u0641. \u0648\u0623\u0646\u0638\u0645\u0629 \u062a\u0633\u062a\u0645\u0631 \u0641\u064a \u0627\u0644\u0639\u0645\u0644.', rights: '\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629.' },
-    detail: { back: '\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0623\u0639\u0645\u0627\u0644', overview: '\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629', stack: '\u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0648\u0627\u0644\u0623\u0646\u0638\u0645\u0629', problem: '\u0627\u0644\u062a\u062d\u062f\u064a', approach: '\u0627\u0644\u0645\u0646\u0647\u062c', outcome: '\u0627\u0644\u0646\u062a\u064a\u062c\u0629 / \u0627\u0644\u062d\u0627\u0644\u0629', next: '\u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0627\u0644\u062a\u0627\u0644\u064a', note: '\u0645\u0644\u0627\u062d\u0638\u0629 \u062d\u0648\u0644 \u062f\u0631\u0627\u0633\u0629 \u0627\u0644\u062d\u0627\u0644\u0629' }
+    footer: { line: 'بناء بهدف. وأنظمة تستمر في العمل.', rights: 'جميع الحقوق محفوظة.', top: 'إلى أعلى الصفحة ↑' },
+    detail: { concept: 'رسم توضيحي للمشروع', noteLabel: 'ملاحظة', back: 'العودة إلى الأعمال', overview: 'نظرة عامة', stack: 'الأدوات والأنظمة', problem: 'التحدي', approach: 'المنهج', outcome: 'النتيجة / الحالة', next: 'المشروع التالي', note: 'ملاحظة حول دراسة الحالة' }
   }
 } as const;

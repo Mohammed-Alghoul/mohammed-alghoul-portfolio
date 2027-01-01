@@ -6,7 +6,8 @@ A bilingual Arabic / English portfolio for Mohammed Alghoul, Software Engineer a
 
 ## Project structure
 
-- `src/data/projects.ts` — project catalogue and case-study content.
+- `src/data/projects.json` — bilingual project catalogue and case-study content.
+- `src/pages/admin.astro` — mobile-friendly project editor.
 - `src/data/i18n.ts` — Arabic and English interface copy.
 - `src/pages/index.astro` — homepage.
 - `src/pages/projects/index.astro` — project catalogue.
@@ -30,16 +31,18 @@ npm run build
 
 The static website is generated in `dist/`.
 
-## Add a project
+## Add or edit a project
 
-1. Add the bilingual project content in `src/data/projects.ts`.
-2. Add its visual asset under `public/visuals/`.
-3. Commit the changes to `main`.
-4. Run the **Build and deploy portfolio** workflow from GitHub Actions when you want to publish.
+1. Open `/admin/` on the deployed portfolio and choose an existing project or **مشروع جديد**.
+2. Enter the project details in Arabic and English. For custom cover art, first commit a file under `public/visuals/` and deploy it so the editor can offer it in the cover picker.
+3. Use a GitHub fine-grained personal access token scoped to this repository with **Contents: Read and write**. Enter it directly in the editor. The editor saves to `main` and clears the token field after the request starts.
+4. Run **Build and deploy portfolio** from GitHub Actions when you want changes to go live.
+
+The editor page renders as static HTML. GitHub authenticates and authorizes all writes. Its file SHA rejects overwrites if a newer update has already changed the same content file. The JSON file can also be edited directly in GitHub.
 
 ## Manual deployment: GitHub Actions + Cloudflare Pages
 
-This repository uses **manual Direct Upload**. Pushing code does not automatically deploy the website.
+This repository uses **manual Direct Upload**. Pushing to `main` does not deploy automatically. To publish a reviewed revision from GitHub without using the Actions UI, fast-forward the dedicated `portfolio-publish` branch to that revision. Its push runs the same Cloudflare Pages deployment against the default project.
 
 1. In Cloudflare, create or sign in to your account and find the Account ID for the account where Pages should live.
 2. Create a Cloudflare API Token with Account-level **Cloudflare Pages: Edit** permission.

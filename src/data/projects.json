@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "dokan",
+    "number": "01",
+    "name": "DOKAN",
+    "status": "live",
+    "image": "/visuals/dokan.svg",
+    "featured": true,
+    "category": {
+      "en": "Android / Offline-first",
+      "ar": "أندرويد / يعمل دون اتصال"
+    },
+    "summary": {
+      "en": "An Android ledger for small shops that keeps sales, customer balances and returns available during internet outages.",
+      "ar": "دفتر حسابات على أندرويد للدكاكين الصغيرة، يتيح تسجيل المبيعات والأرصدة والمرتجعات حتى عند انقطاع الإنترنت."
+    },
+    "detailTitle": {
+      "en": "From web app to an offline Android ledger",
+      "ar": "من تطبيق ويب إلى دفتر حسابات على أندرويد يعمل دون اتصال"
+    },
+    "detailIntro": {
+      "en": "DOKAN gives shop owners a local ledger for everyday transactions and a way to recover their records when they reinstall the app or replace a phone.",
+      "ar": "دكان يتيح لصاحب المحل تسجيل معاملاته اليومية محليًا واستعادة سجلاته عند إعادة تثبيت التطبيق أو تبديل الهاتف."
+    },
+    "problemTitle": {
+      "en": "Daily transactions and months of records at stake",
+      "ar": "معاملات يومية وسجلات شهور تحتاج إلى حماية"
+    },
+    "problem": {
+      "en": "Shop owners need their balances and records during connectivity outages. Replacing a phone or reinstalling an app also puts accumulated sales and customer debt records at risk.",
+      "ar": "صاحب الدكان يحتاج إلى حساباته وسجلاته أثناء انقطاع الإنترنت. وعند تغيير هاتفه أو إعادة تثبيت التطبيق، قد يفقد سجل المبيعات والديون المتراكم."
+    },
+    "approachTitle": {
+      "en": "Local storage with backup and device transfer",
+      "ar": "تخزين محلي ونسخ احتياطي ونقل بين الأجهزة"
+    },
+    "approach": {
+      "en": "I rebuilt the original PWA as an Android app with local data storage, encrypted backup and restore, and device licensing. I tested daily operations offline, then checked that records stayed intact after reinstalling the app and moving to another phone.",
+      "ar": "أعدت بناء تطبيق الويب كتطبيق أندرويد بتخزين محلي للبيانات، ونسخ احتياطي مشفّر واستعادة، وترخيص لكل جهاز. اختبرت المعاملات دون اتصال، ثم تحققت من سلامة السجلات بعد إعادة التثبيت ونقلها إلى هاتف آخر."
+    },
+    "outcomeTitle": {
+      "en": "Tested offline, after reinstall, and across devices",
+      "ar": "اختبارات دون اتصال وبعد إعادة التثبيت وعلى جهاز آخر"
+    },
+    "outcome": {
+      "en": "DOKAN shipped as an Android app. The Android migration tests covered 143 reference cases and 50 generated transaction histories, with no financial differences in those comparisons.",
+      "ar": "أُطلق دكان كتطبيق أندرويد. شملت اختبارات الانتقال ١٤٣ حالة مرجعية و٥٠ سجل معاملات مولّدًا، دون فروق مالية في تلك المقارنات."
+    },
+    "stack": [
+      "Android",
+      "Offline-first",
+      "Local storage",
+      "Encrypted backup",
+      "Device licensing"
+    ],
+    "note": {
+      "en": "The cover is a concept illustration for DOKAN.",
+      "ar": "صورة الغلاف رسم توضيحي لمشروع دكان."
+    }
+  },
+  {
+    "slug": "barber",
+    "number": "02",
+    "name": "BARBER",
+    "status": "building",
+    "image": "/visuals/barber.svg",
+    "featured": true,
+    "category": {
+      "en": "SaaS / Service operations",
+      "ar": "منتج SaaS / إدارة الخدمات"
+    },
+    "summary": {
+      "en": "A barbershop product exploration that looks beyond the booking screen and focuses on the workflow around every appointment.",
+      "ar": "تجربة بناء منتج لمحلات الحلاقة، تتجاوز واجهة الحجز لتهتم بسير العمل المحيط بكل موعد."
+    },
+    "detailTitle": {
+      "en": "Booking is only one part of the system.",
+      "ar": "الحجز مش كل الحل."
+    },
+    "detailIntro": {
+      "en": "BARBER is a product build shaped around a simple observation: a booking interface alone does not solve the day-to-day work of a barbershop.",
+      "ar": "BARBER منتج ينطلق من ملاحظة بسيطة: واجهة الحجز وحدها لا تحل تفاصيل العمل اليومي في محل الحلاقة."
+    },
+    "problemTitle": {
+      "en": "The challenge",
+      "ar": "التحدي"
+    },
+    "problem": {
+      "en": "A business workflow is bigger than a calendar. The product needs to consider the people, the service flow and the operational details around an appointment.",
+      "ar": "سير العمل في المحل أكبر من جدول مواعيد. يجب أن يراعي المنتج الأشخاص وتدفق الخدمة والتفاصيل التشغيلية المحيطة بالموعد."
+    },
+    "approachTitle": {
+      "en": "The approach",
+      "ar": "المنهج"
+    },
+    "approach": {
+      "en": "Explore the complete service journey, define clear product states and build a maintainable SaaS foundation. The public case study will be expanded as verified product details are ready.",
+      "ar": "استكشاف رحلة الخدمة بكاملها، وتحديد حالات واضحة للمنتج، وبناء أساس SaaS قابل للصيانة. سنوسّع دراسة الحالة عند جاهزية التفاصيل المتحققة."
+    },
+    "outcomeTitle": {
+      "en": "Current status",
+      "ar": "الحالة الحالية"
+    },
+    "outcome": {
+      "en": "Product case study in progress. This page intentionally avoids claiming features or results that have not been documented for public release.",
+      "ar": "دراسة الحالة قيد الإعداد. نتجنب هنا نسب ميزات أو نتائج لم يتم توثيقها للنشر العام."
+    },
+    "stack": [
+      "SaaS",
+      "Product design",
+      "Workflow thinking"
+    ],
+    "note": {
+      "en": "The visuals on this page are concept artwork, not screenshots of the shipped interface.",
+      "ar": "الرسوم هنا تصور بصري للفكرة، وليست لقطات شاشة من الواجهة النهائية."
+    }
+  },
+  {
+    "slug": "social-agent",
+    "number": "03",
+    "name": "AI SOCIAL SYSTEM",
+    "status": "building",
+    "image": "/visuals/agent.svg",
+    "featured": true,
+    "category": {
+      "en": "AI / Workflow automation",
+      "ar": "ذكاء اصطناعي / أتمتة الأعمال"
+    },
+    "summary": {
+      "en": "A modular system for social planning, content preparation, media review, approvals and performance feedback.",
+      "ar": "نظام مرن لتخطيط المحتوى وتجهيزه، ومراجعة الوسائط، والموافقات وتحليل الأداء."
+    },
+    "detailTitle": {
+      "en": "A connected workflow, with human approval at the center.",
+      "ar": "سير عمل مترابط، والموافقة البشرية في قلبه."
+    },
+    "detailIntro": {
+      "en": "An automation platform that connects the stages behind social media operations while keeping important decisions reviewable by a person.",
+      "ar": "منظومة أتمتة تربط مراحل إدارة المحتوى الاجتماعي، مع الحفاظ على مراجعة القرارات المهمة من قبل الإنسان."
+    },
+    "problemTitle": {
+      "en": "The challenge",
+      "ar": "التحدي"
+    },
+    "problem": {
+      "en": "Planning, content, assets, approvals and reporting often live in disconnected tools. The handoffs create repetition and make it harder to understand what is approved and what is not.",
+      "ar": "غالبًا ما تتوزع الخطة والمحتوى والوسائط والموافقات والتقارير على أدوات منفصلة. هذا يزيد التكرار ويصعّب معرفة ما تمت الموافقة عليه."
+    },
+    "approachTitle": {
+      "en": "The approach",
+      "ar": "المنهج"
+    },
+    "approach": {
+      "en": "Modular n8n workflows coordinate the process, Supabase stores application state, and Telegram provides a human review surface. AI assists with selected preparation and analysis tasks; approval and publishing remain separately guarded.",
+      "ar": "تنسّق سيرات n8n المرنة العمليات، وتحفظ Supabase حالة التطبيق، وتوفر Telegram واجهة لمراجعة الإنسان. يساعد الذكاء الاصطناعي في بعض مهام التجهيز والتحليل، وتبقى الموافقة والنشر محكومين بضوابط منفصلة."
+    },
+    "outcomeTitle": {
+      "en": "Current status",
+      "ar": "الحالة الحالية"
+    },
+    "outcome": {
+      "en": "Pilot workflows and review foundations have been tested. Full commercial release and automated publishing remain in progress and are not presented as complete.",
+      "ar": "تم اختبار سيرات عمل تجريبية وأسس المراجعة. ما زال الإطلاق التجاري الكامل والنشر الآلي قيد العمل، ولن نعرضهما كأنهما مكتملان."
+    },
+    "stack": [
+      "n8n",
+      "Supabase",
+      "Telegram",
+      "Gemini",
+      "Upload-Post"
+    ],
+    "note": {
+      "en": "This case study describes the pilot architecture and does not expose credentials, client records or private workflow exports.",
+      "ar": "تصف دراسة الحالة معمارية النسخة التجريبية، ولا تعرض مفاتيح الوصول أو بيانات العملاء أو نسخ سيرات العمل الخاصة."
+    }
+  }
+]

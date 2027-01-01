@@ -1,0 +1,70 @@
+:root {
+  --ease-settle: cubic-bezier(.22, 1, .36, 1);
+  --motion-press: 150ms;
+  --motion-ui: 290ms;
+  --motion-page: 360ms;
+}
+
+.desktop-nav { position: relative; }
+.desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.desktop-nav a[aria-current], .mobile-nav a[aria-current] { color: var(--gold-light); }
+.nav-indicator {
+  position: absolute;
+  inset: auto auto 1px 0;
+  height: 1px;
+  width: var(--nav-width, 0);
+  background: var(--gold);
+  transform: translateX(var(--nav-offset, 0px));
+  transition: width var(--motion-ui) var(--ease-settle), transform var(--motion-ui) var(--ease-settle);
+  pointer-events: none;
+}
+
+.language-toggle, .menu-toggle { min-width: 44px; min-height: 44px; }
+.button, .language-toggle, .menu-toggle, .project-copy {
+  transition: transform var(--motion-ui) var(--ease-settle), color var(--motion-press), background-color var(--motion-press), border-color var(--motion-press);
+}
+.button:active, .language-toggle:active, .menu-toggle:active { transform: scale(.965); }
+.project-row:active .project-copy { transform: translateY(2px); }
+.project-row:focus-visible .project-visual img { transform: scale(1.035); }
+.contact-social:hover, .contact-social:focus-visible { color: var(--gold-light); }
+
+html[data-astro-transition] { scroll-behavior: auto; }
+html[data-astro-transition='forward'] { --page-enter: 12px; --page-leave: -7px; }
+html[data-astro-transition='back'] { --page-enter: -12px; --page-leave: 7px; }
+html[dir='rtl'][data-astro-transition='forward'] { --page-enter: -12px; --page-leave: 7px; }
+html[dir='rtl'][data-astro-transition='back'] { --page-enter: 12px; --page-leave: -7px; }
+
+html[data-astro-transition]::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-settle);
+}
+html[data-astro-transition]::view-transition-old(root) {
+  animation: portfolio-leave 175ms ease-in both;
+}
+html[data-astro-transition]::view-transition-new(root) {
+  animation: portfolio-enter var(--motion-page) var(--ease-settle) both;
+}
+@keyframes portfolio-leave { to { opacity: 0; transform: translateX(var(--page-leave, 0)); } }
+@keyframes portfolio-enter { from { opacity: 0; transform: translateX(var(--page-enter, 0)); } }
+
+.hero-copy > * { animation: hero-copy-enter .72s var(--ease-settle) both; }
+.hero-copy > :nth-child(2) { animation-delay: 45ms; }
+.hero-copy > :nth-child(3) { animation-delay: 85ms; }
+.hero-copy > :nth-child(4) { animation-delay: 120ms; }
+.hero-copy > :nth-child(5) { animation-delay: 155ms; }
+.hero-copy > :nth-child(6) { animation-delay: 180ms; }
+@keyframes hero-copy-enter { from { opacity: 0; transform: translateY(13px); } }
+
+@media (max-width: 720px) {
+  .mobile-nav {
+    transform: translateY(-12px);
+    transition: opacity .23s ease, transform var(--motion-ui) var(--ease-settle), visibility var(--motion-ui);
+  }
+  .mobile-nav.is-open { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,15 @@
+---
+import type { PortfolioProject } from '../data/project-schema';
+
+interface Props {
+  project: PortfolioProject;
+  class: string;
+  detail?: boolean;
+}
+
+const { project, class: className, detail = false } = Astro.props;
+---
+<div class={className} transition:name={`work-image-${project.slug}`} transition:animate="none">
+  <img src={project.image} alt="" loading={detail ? 'eager' : 'lazy'} decoding="async" />
+  {detail && <span class="visual-corner" data-i18n="detail.concept">Concept artwork</span>}
+</div>
