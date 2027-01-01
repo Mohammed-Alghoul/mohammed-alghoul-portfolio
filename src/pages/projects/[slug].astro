@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const title = `${project.name} — Mohammed Alghoul`;
+---
+<BaseLayout title={title} description={project.summary.en} canonicalPath={`/projects/${project.slug}/`}>
+  <main id="top" class="project-detail section-shell">
+    <a class="back-link" href="/#work"><span>←</span><span data-i18n="detail.back">Back to all work</span></a>
+    <section class="detail-hero">
+      <div class="detail-heading" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span></p>
+        <div class="detail-number">PROJECT / {project.number}</div>
+        <h1>{project.name}<span>.</span></h1>
+        <h2 data-en={project.detailTitle.en} data-ar={project.detailTitle.ar}>{project.detailTitle.en}</h2>
+        <p class="detail-intro" data-en={project.detailIntro.en} data-ar={project.detailIntro.ar}>{project.detailIntro.en}</p>
+        <div class="detail-status"><span class={`status-dot status-${project.status}`}></span><span data-i18n={project.status === 'live' ? 'work.live' : 'work.building'}>{project.status === 'live' ? 'Deployed' : 'In progress'}</span></div>
+      </div>
+      <div class="detail-visual" data-reveal><img src={project.image} alt={`${project.name} concept visual`} /><span class="visual-corner">{project.name} / {project.number}</span></div>
+    </section>
+    <section class="detail-overview" data-reveal>
+      <p class="eyebrow" data-i18n="detail.overview">OVERVIEW</p>
+      <div class="detail-overview-copy"><p data-en={project.summary.en} data-ar={project.summary.ar}>{project.summary.en}</p><div class="stack-list"><span class="eyebrow" data-i18n="detail.stack">TOOLS & SYSTEMS</span><ul>{project.stack.map((item) => <li>{item}</li>)}</ul></div></div>
+    </section>
+    <section class="detail-stories">
+      <article data-reveal><span class="story-index">01</span><div><p class="eyebrow" data-i18n="detail.problem">The challenge</p><h2 data-en={project.problemTitle.en} data-ar={project.problemTitle.ar}>{project.problemTitle.en}</h2><p data-en={project.problem.en} data-ar={project.problem.ar}>{project.problem.en}</p></div></article>
+      <article data-reveal><span class="story-index">02</span><div><p class="eyebrow" data-i18n="detail.approach">The approach</p><h2 data-en={project.approachTitle.en} data-ar={project.approachTitle.ar}>{project.approachTitle.en}</h2><p data-en={project.approach.en} data-ar={project.approach.ar}>{project.approach.en}</p></div></article>
+      <article data-reveal><span class="story-index">03</span><div><p class="eyebrow" data-i18n="detail.outcome">Outcome / status</p><h2 data-en={project.outcomeTitle.en} data-ar={project.outcomeTitle.ar}>{project.outcomeTitle.en}</h2><p data-en={project.outcome.en} data-ar={project.outcome.ar}>{project.outcome.en}</p></div></article>
+    </section>
+    <aside class="case-note" data-reveal><span>NOTE</span><p data-en={project.note.en} data-ar={project.note.ar}>{project.note.en}</p></aside>
+    <div class="next-project"><a href="/projects/"> <span data-i18n="detail.back">Back to all work</span><b>↗</b></a></div>
+  </main>
+</BaseLayout>

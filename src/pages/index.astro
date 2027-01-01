@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+const featuredProjects = projects.filter((project) => project.featured);
+---
+<BaseLayout>
+  <main id="top">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">SOFTWARE ENGINEER / PRODUCT BUILDER</span></p>
+        <h1 id="hero-title"><span data-i18n="hero.line1">I build systems</span><br /><em data-i18n="hero.highlight">that work for you.</em></h1>
+        <p class="hero-description" data-i18n="hero.body">From software products to intelligent workflows, I turn repetitive work into reliable systems — designed around real problems and built to keep working.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work"><span data-i18n="hero.primary">Explore selected work</span><span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#contact"><span data-i18n="hero.secondary">Let's talk</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-location" data-i18n="hero.location">Based in Palestine · Working worldwide</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-orbit art-orbit-one"></div>
+        <div class="art-orbit art-orbit-two"></div>
+        <div class="art-orbit art-orbit-three"></div>
+        <div class="art-core"><div class="art-core-inner"></div><span>MA</span></div>
+        <div class="art-label art-label-top">SYSTEMS / 001</div>
+        <div class="art-label art-label-bottom">IDEA <i></i> LOGIC <i></i> PRODUCT</div>
+        <div class="art-coordinate">31° 31' N<br />34° 27' E</div>
+      </div>
+      <a class="scroll-cue" href="#intro"><span class="scroll-line"></span><span data-i18n="hero.scroll">SCROLL TO EXPLORE</span></a>
+      <div class="hero-index">01 <span>/</span> 05</div>
+    </section>
+
+    <section class="intro-section section-shell" id="intro" data-reveal>
+      <div class="section-meta"><span class="section-number">01</span><span class="eyebrow" data-i18n="intro.eyebrow">THE WAY I THINK</span></div>
+      <div class="intro-content">
+        <h2><span data-i18n="intro.line1">Less repetition.</span><br /><span data-i18n="intro.line2">More room for</span><br /><em data-i18n="intro.highlight">meaningful work.</em></h2>
+        <p data-i18n="intro.body">Technology should remove friction, not add another layer of it. I focus on the logic behind the interface: the decisions, states and workflows that make a product useful in the real world.</p>
+      </div>
+      <div class="intro-rule"><span></span><span>BUILD / AUTOMATE / IMPROVE</span></div>
+    </section>
+
+    <section class="work-section section-shell" id="work">
+      <div class="section-heading" data-reveal>
+        <div class="section-meta"><span class="section-number">02</span><span class="eyebrow" data-i18n="work.eyebrow">SELECTED WORK</span></div>
+        <div class="heading-row">
+          <h2><span data-i18n="work.title">Built to solve</span><br /><em data-i18n="work.highlight">real problems.</em></h2>
+          <p data-i18n="work.intro">A selection of products and systems I have designed, built or taken through real-world testing.</p>
+        </div>
+      </div>
+      <div class="project-list">
+        {featuredProjects.map((project) => (
+          <a class="project-row" href={`/projects/${project.slug}/`} data-reveal>
+            <div class="project-visual">
+              <img src={project.image} alt={`${project.name} concept visual`} loading="lazy" />
+              <span class="visual-index">{project.number}</span>
+              <span class="visual-corner">PROJECT / {project.number}</span>
+            </div>
+            <div class="project-copy">
+              <div class="project-topline">
+                <span class="project-category" data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span>
+                <span class={`status-dot status-${project.status}`}></span>
+              </div>
+              <h3>{project.name}</h3>
+              <p data-en={project.summary.en} data-ar={project.summary.ar}>{project.summary.en}</p>
+              <div class="project-bottomline">
+                <span class="project-status" data-i18n={project.status === 'live' ? 'work.live' : 'work.building'}>{project.status === 'live' ? 'Deployed' : 'In progress'}</span>
+                <span class="project-cta"><span data-i18n="work.view">View case study</span><b>↗</b></span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="work-more" data-reveal>
+        <span>03 / 03</span>
+        <a href="/projects/social-agent/">AI SOCIAL SYSTEM <span>↗</span></a>
+        <span class="work-more-status" data-i18n="work.building">In progress</span>
+      </div>
+    </section>
+
+    <section class="expertise-section section-shell" id="expertise">
+      <div class="section-heading" data-reveal>
+        <div class="section-meta"><span class="section-number">03</span><span class="eyebrow" data-i18n="expertise.eyebrow">WHAT I BUILD</span></div>
+        <h2><span data-i18n="expertise.title">From idea to</span><br /><em data-i18n="expertise.highlight">working system.</em></h2>
+      </div>
+      <div class="expertise-list">
+        <article class="expertise-item" data-reveal><span class="expertise-index">01</span><div><h3 data-i18n="expertise.items.0.title">Software products</h3><p data-i18n="expertise.items.0.text">Web applications and practical tools shaped around real user needs.</p></div><span class="expertise-symbol">↗</span></article>
+        <article class="expertise-item" data-reveal><span class="expertise-index">02</span><div><h3 data-i18n="expertise.items.1.title">AI agents</h3><p data-i18n="expertise.items.1.text">Assistants that reason over context and take bounded, useful actions.</p></div><span class="expertise-symbol">↗</span></article>
+        <article class="expertise-item" data-reveal><span class="expertise-index">03</span><div><h3 data-i18n="expertise.items.2.title">Automation</h3><p data-i18n="expertise.items.2.text">Connected workflows that reduce manual handoffs and repetitive tasks.</p></div><span class="expertise-symbol">↗</span></article>
+        <article class="expertise-item" data-reveal><span class="expertise-index">04</span><div><h3 data-i18n="expertise.items.3.title">SaaS systems</h3><p data-i18n="expertise.items.3.text">Product foundations designed for clear states, security and growth.</p></div><span class="expertise-symbol">↗</span></article>
+      </div>
+    </section>
+
+    <section class="process-section section-shell">
+      <div class="section-heading" data-reveal>
+        <div class="section-meta"><span class="section-number">04</span><span class="eyebrow" data-i18n="process.eyebrow">HOW I WORK</span></div>
+        <h2><span data-i18n="process.title">Clarity before</span><br /><em data-i18n="process.highlight">complexity.</em></h2>
+      </div>
+      <div class="process-grid">
+        <article class="process-step" data-reveal><span>01</span><h3 data-i18n="process.steps.0.title">Understand</h3><p data-i18n="process.steps.0.text">Start with the real problem, the people and the constraints.</p></article>
+        <article class="process-step" data-reveal><span>02</span><h3 data-i18n="process.steps.1.title">Design</h3><p data-i18n="process.steps.1.text">Map the workflow, data and system boundaries before building.</p></article>
+        <article class="process-step" data-reveal><span>03</span><h3 data-i18n="process.steps.2.title">Build</h3><p data-i18n="process.steps.2.text">Ship in focused steps, validate assumptions and test edge cases.</p></article>
+        <article class="process-step" data-reveal><span>04</span><h3 data-i18n="process.steps.3.title">Improve</h3><p data-i18n="process.steps.3.text">Measure what matters, learn from use and refine the product.</p></article>
+      </div>
+    </section>
+
+    <section class="about-section section-shell" id="about">
+      <div class="about-mark" data-reveal aria-hidden="true"><span>MA</span><i></i><b>MOHAMMED<br />AL GHOUL</b></div>
+      <div class="about-copy" data-reveal>
+        <div class="section-meta"><span class="section-number">05</span><span class="eyebrow" data-i18n="about.eyebrow">A LITTLE ABOUT ME</span></div>
+        <h2><span data-i18n="about.title">Engineer by craft.</span><br /><em data-i18n="about.highlight">Builder by instinct.</em></h2>
+        <p data-i18n="about.body">I am Mohammed Alghoul, a software engineer interested in the space between software, automation and useful products. I care about understanding how work happens, designing systems around it, and being honest about what is shipped, tested and still in progress.</p>
+        <span class="about-signature" data-i18n="about.signature">Build with intent. Ship with integrity.</span>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact" data-reveal>
+      <div class="contact-glow" aria-hidden="true"></div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="contact.eyebrow">HAVE A PROBLEM WORTH SOLVING?</span></p>
+      <h2><span data-i18n="contact.title">Let’s build</span><br /><em data-i18n="contact.highlight">something useful.</em></h2>
+      <p class="contact-description" data-i18n="contact.body">Have a product idea, a workflow that needs simplifying, or a system you want to bring to life? I would like to hear about it.</p>
+      <div class="contact-actions">
+        <a class="button button-primary" href="https://www.instagram.com/mohammed_alghoul0/" target="_blank" rel="noreferrer"><span data-i18n="contact.start">Start a conversation</span><span>↗</span></a>
+        <a class="contact-social" href="https://github.com/Mohammed-Alghoul" target="_blank" rel="noreferrer"><span data-i18n="contact.github">GitHub</span><span>↗</span></a>
+        <a class="contact-social" href="https://www.instagram.com/mohammed_alghoul0/" target="_blank" rel="noreferrer"><span data-i18n="contact.instagram">Instagram</span><span>↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

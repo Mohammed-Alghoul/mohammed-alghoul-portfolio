@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+---
+<BaseLayout title="Projects — Mohammed Alghoul" description="Selected software products, intelligent systems and automation projects." canonicalPath="/projects/">
+  <main class="all-projects section-shell" id="top">
+    <a class="back-link" href="/"><span>←</span><span data-i18n="detail.back">Back to home</span></a>
+    <div class="all-projects-heading" data-reveal><p class="eyebrow">SELECTED WORK / 2026</p><h1>Projects<span>.</span></h1><p>A growing collection of products and systems — with progress and outcomes described honestly.</p></div>
+    <div class="all-projects-list">
+      {projects.map((project) => (
+        <a class="all-project-row" href={`/projects/${project.slug}/`} data-reveal>
+          <img src={project.image} alt={`${project.name} concept visual`} loading="lazy" />
+          <div><span class="project-category" data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span><h2>{project.name}</h2><p data-en={project.summary.en} data-ar={project.summary.ar}>{project.summary.en}</p></div>
+          <span class="all-project-arrow">↗</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
