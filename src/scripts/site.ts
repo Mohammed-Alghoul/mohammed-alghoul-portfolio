@@ -1,4 +1,4 @@
-import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
 import { translations } from '../data/i18n';
 
 type Language = 'en' | 'ar';
@@ -66,7 +66,6 @@ function initializePage() {
   const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
   const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const languageToggle = document.querySelector<HTMLButtonElement>('[data-language-toggle]');
-  const heroArt = document.querySelector<HTMLElement>('.portrait-frame');
   const navLinks = [...(desktopNav?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
   const mobileLinks = [...(mobileNav?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
   const sections = navLinks.map((a) => document.getElementById(a.hash.slice(1)));
@@ -122,8 +121,6 @@ function initializePage() {
     const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
     root.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, progress))));
     header?.classList.toggle('is-scrolled', window.scrollY > 28);
-    heroArt?.style.setProperty('--portrait-shift', reducedMotion.matches
-      ? '0px' : `${Math.min(20, window.scrollY * 0.042)}px`);
 
     let activeIndex = onProjects ? 0 : -1;
     for (const [index, section] of sections.entries()) {
@@ -184,6 +181,28 @@ function initializePage() {
     cancelAnimationFrame(animationFrame);
   };
 }
+
+document.addEventListener('astro:before-preparation', (event) => {
+  const navigation = event as TransitionBeforePreparationEvent;
+  const card = navigation.sourceElement?.closest('[data-card-link]');
+  if (!card) return;
+
+  card.classList.add('is-activating');
+  const reset = () => card.classList.remove('is-activating');
+  navigation.signal.addEventListener('abort', reset, { once: true });
+  const load = navigation.loader;
+  navigation.loader = async () => {
+    const feedback = reducedMotion.matches
+      ? Promise.resolve()
+      : new Promise<void>((done) => window.setTimeout(done, 90));
+    try {
+      await Promise.all([load(), feedback]);
+    } catch (error) {
+      reset();
+      throw error;
+    }
+  };
+});
 
 document.addEventListener('astro:before-swap', (event) => {
   translate((event as TransitionBeforeSwapEvent).newDocument);

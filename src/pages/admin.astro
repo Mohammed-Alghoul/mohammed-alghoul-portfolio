@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import { projectFields } from '../data/project-schema';
 
+const decorativeImages = new Set(['/visuals/hero-gyro.webp', '/visuals/mohammed-alghoul.webp', '/visuals/mohammed-alghoul-formal.webp', '/visuals/mini-me-whatsapp.webp']);
 const covers = Object.keys(import.meta.glob('/public/visuals/*.{svg,webp,png,jpg,jpeg,avif}'))
   .map((path) => path.replace('/public', ''))
-  .filter((path) => path !== '/visuals/hero-gyro.webp');
+  .filter((path) => !decorativeImages.has(path));
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
