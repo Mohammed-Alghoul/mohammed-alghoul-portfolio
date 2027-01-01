@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
+import { ClientRouter } from 'astro:transitions';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -14,7 +16,8 @@ const {
   description = 'I build software products, intelligent systems and automation that solve real problems.',
   canonicalPath = '/',
 } = Astro.props;
-const canonical = new URL(canonicalPath, Astro.site);
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(canonicalPath, site);
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -31,9 +34,11 @@ const canonical = new URL(canonicalPath, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og-cover.svg" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og-cover.svg', site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    <ClientRouter fallback="animate" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>

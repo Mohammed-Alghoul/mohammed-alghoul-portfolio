@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectArtwork from '../../components/ProjectArtwork.astro';
+import DokanPreview from '../../components/DokanPreview.astro';
 import { projects } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -11,17 +13,16 @@ const title = `${project.name} — Mohammed Alghoul`;
 ---
 <BaseLayout title={title} description={project.summary.en} canonicalPath={`/projects/${project.slug}/`}>
   <main id="top" class="project-detail section-shell">
-    <a class="back-link" href="/#work"><span>←</span><span data-i18n="detail.back">Back to all work</span></a>
+    <a class="back-link" href="/projects/"><span>←</span><span data-i18n="detail.back">Back to all work</span></a>
     <section class="detail-hero">
       <div class="detail-heading" data-reveal>
         <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span></p>
-        <div class="detail-number">PROJECT / {project.number}</div>
-        <h1>{project.name}<span>.</span></h1>
+        <h1><bdi>{project.name}</bdi><span>.</span></h1>
         <h2 data-en={project.detailTitle.en} data-ar={project.detailTitle.ar}>{project.detailTitle.en}</h2>
         <p class="detail-intro" data-en={project.detailIntro.en} data-ar={project.detailIntro.ar}>{project.detailIntro.en}</p>
         <div class="detail-status"><span class={`status-dot status-${project.status}`}></span><span data-i18n={project.status === 'live' ? 'work.live' : 'work.building'}>{project.status === 'live' ? 'Deployed' : 'In progress'}</span></div>
       </div>
-      <div class="detail-visual" data-reveal><img src={project.image} alt={`${project.name} concept visual`} /><span class="visual-corner">{project.name} / {project.number}</span></div>
+      <ProjectArtwork project={project} class="detail-visual" detail />
     </section>
     <section class="detail-overview" data-reveal>
       <p class="eyebrow" data-i18n="detail.overview">OVERVIEW</p>
@@ -32,7 +33,8 @@ const title = `${project.name} — Mohammed Alghoul`;
       <article data-reveal><span class="story-index">02</span><div><p class="eyebrow" data-i18n="detail.approach">The approach</p><h2 data-en={project.approachTitle.en} data-ar={project.approachTitle.ar}>{project.approachTitle.en}</h2><p data-en={project.approach.en} data-ar={project.approach.ar}>{project.approach.en}</p></div></article>
       <article data-reveal><span class="story-index">03</span><div><p class="eyebrow" data-i18n="detail.outcome">Outcome / status</p><h2 data-en={project.outcomeTitle.en} data-ar={project.outcomeTitle.ar}>{project.outcomeTitle.en}</h2><p data-en={project.outcome.en} data-ar={project.outcome.ar}>{project.outcome.en}</p></div></article>
     </section>
-    <aside class="case-note" data-reveal><span>NOTE</span><p data-en={project.note.en} data-ar={project.note.ar}>{project.note.en}</p></aside>
+    {project.slug === 'dokan' && <DokanPreview />}
+    <aside class="case-note" data-reveal><span data-i18n="detail.noteLabel">Note</span><p data-en={project.note.en} data-ar={project.note.ar}>{project.note.en}</p></aside>
     <div class="next-project"><a href="/projects/"> <span data-i18n="detail.back">Back to all work</span><b>↗</b></a></div>
   </main>
 </BaseLayout>
