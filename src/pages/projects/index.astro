@@ -9,10 +9,10 @@ import { projects } from '../../data/projects';
     <div class="all-projects-heading" data-reveal><p class="eyebrow" data-i18n="work.eyebrow">Selected work</p><h1><span data-i18n="work.catalogue">Projects</span><em>.</em></h1><p data-i18n="work.intro">A selection of products and systems I have designed, built or taken through real-world testing.</p></div>
     <div class="all-projects-list">
       {projects.map((project) => (
-        <a class="all-project-row" href={`/projects/${project.slug}/`} data-reveal>
+        <a class="all-project-row" data-card-link href={`/projects/${project.slug}/`} data-reveal>
           <ProjectArtwork project={project} class="all-project-visual" />
           <div><span class="project-category" data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span><h2 dir="auto">{project.name}</h2><p data-en={project.summary.en} data-ar={project.summary.ar}>{project.summary.en}</p></div>
-          <span class="all-project-arrow">↗</span>
+          <span class="link-arrow" aria-hidden="true"></span>
         </a>
       ))}
     </div>

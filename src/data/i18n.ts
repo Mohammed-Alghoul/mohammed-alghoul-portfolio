@@ -7,7 +7,7 @@ export const translations = {
       line1: 'I build systems',
       highlight: 'that work for you.',
       body: 'I build software products, AI agents and automation for real business workflows.',
-      primary: 'Explore selected work',
+      primary: 'View projects',
       secondary: "Let's talk",
       location: 'Based in Palestine · Working worldwide',
       scroll: 'SCROLL TO EXPLORE'
@@ -20,7 +20,7 @@ export const translations = {
       body: 'I start with how the work gets done. That shapes the decisions, data and workflows behind the interface.'
     },
     work: {
-      eyebrow: 'SELECTED WORK',
+      eyebrow: 'Selected work',
       title: 'Built to solve',
       highlight: 'real problems.',
       intro: 'A selection of products and systems I have designed, built or taken through real-world testing.',
@@ -31,18 +31,18 @@ export const translations = {
       catalogue: 'Projects'
     },
     expertise: {
-      eyebrow: 'WHAT I BUILD',
+      eyebrow: 'What I build',
       title: 'From idea to',
       highlight: 'working system.',
       items: [
-        { title: 'Software products', text: 'Web applications and practical tools shaped around real user needs.' },
-        { title: 'AI agents', text: 'Assistants that reason over context and take bounded, useful actions.' },
-        { title: 'Automation', text: 'Connected workflows that reduce manual handoffs and repetitive tasks.' },
-        { title: 'SaaS systems', text: 'Product foundations designed for clear states, security and growth.' }
+        { title: 'Software products', text: 'Web applications and practical tools shaped around real user needs.', example: 'DOKAN keeps shop balances, sales and returns available when the internet goes out.' },
+        { title: 'AI agents', text: 'Assistants that reason over context and take bounded, useful actions.', example: 'The AI Social System uses business context to generate draft content for review.' },
+        { title: 'Automation', text: 'Connected workflows that reduce manual handoffs and repetitive tasks.', example: 'The AI Social System organizes the work from initial brief to draft and approval.' },
+        { title: 'SaaS systems', text: 'Product foundations designed for clear states, security and growth.', example: 'BARBER brings appointment booking and payment tracking into a single workflow.' }
       ]
     },
     process: {
-      eyebrow: 'HOW I WORK',
+      eyebrow: 'How I work',
       title: 'Clarity before',
       highlight: 'complexity.',
       steps: [
@@ -53,7 +53,7 @@ export const translations = {
       ]
     },
     about: {
-      eyebrow: 'A LITTLE ABOUT ME',
+      eyebrow: 'About me',
       title: 'Engineer by craft.',
       highlight: 'Builder by instinct.',
       body: 'I’m Mohammed Alghoul, a software engineer and product builder from Gaza. I design and build software, SaaS products and intelligent workflows around how people actually work.',
@@ -82,7 +82,7 @@ export const translations = {
       line1: 'أبني أنظمة',
       highlight: 'تشتغل بدالك.',
       body: 'أطوّر منتجات برمجية ووكلاء ذكاء اصطناعي وأتمتة تناسب طريقة عملك.',
-      primary: 'استكشف أبرز أعمالي',
+      primary: 'شاهد أعمالي',
       secondary: 'لنتحدث',
       location: 'فلسطين · أعمل مع العالم',
       scroll: 'اسحب للاكتشاف'
@@ -92,7 +92,7 @@ export const translations = {
       line1: 'تكرار أقل.',
       line2: 'ومساحة أكبر لـ',
       highlight: 'العمل المهم.',
-      body: 'التقنية مفترض تزيل العوائق، لا أن تضيف طبقة جديدة منها. أهتم بالمنطق خلف الواجهة: القرارات، والحالات، وسيرات العمل التي تجعل المنتج مفيدًا في الواقع.'
+      body: 'ببدأ من طريقة الشغل على أرض الواقع. ومنها بحدّد القرارات والبيانات وسير العمل وراء الواجهة.'
     },
     work: {
       eyebrow: 'من أعمالي',
@@ -110,10 +110,10 @@ export const translations = {
       title: 'من الفكرة إلى',
       highlight: 'نظام يعمل.',
       items: [
-        { title: 'منتجات برمجية', text: 'تطبيقات وأدوات ويب مصممة حول احتياجات المستخدم الحقيقية.' },
-        { title: 'AI Agents', text: 'مساعدون يفهمون السياق وينفذون إجراءات محددة ومفيدة.' },
-        { title: 'الأتمتة', text: 'سيرات عمل مترابطة تقلل التدخل اليدوي والمهام المتكررة.' },
-        { title: 'SaaS Systems', text: 'أسس منتجات تراعي وضوح الحالات والأمان والقابلية للنمو.' }
+        { title: 'منتجات برمجية', text: 'تطبيقات وأدوات ويب مصممة حول احتياجات المستخدم الحقيقية.', example: 'دكان بيخلّي حسابات المحل ومبيعاته ومرتجعاته متاحة وقت انقطاع الإنترنت.' },
+        { title: 'AI Agents', text: 'مساعدون يفهمون السياق وينفذون إجراءات محددة ومفيدة.', example: 'نظام المحتوى يستخدم سياق النشاط التجاري لتحضير مسودات للمراجعة.' },
+        { title: 'الأتمتة', text: 'سيرات عمل مترابطة تقلل التدخل اليدوي والمهام المتكررة.', example: 'نظام المحتوى يرتّب الشغل من الطلب الأول إلى المسودة والموافقة.' },
+        { title: 'SaaS Systems', text: 'أسس منتجات تراعي وضوح الحالات والأمان والقابلية للنمو.', example: 'باربر يجمع حجز المواعيد ومتابعة الدفعات في سير عمل واحد.' }
       ]
     },
     process: {
