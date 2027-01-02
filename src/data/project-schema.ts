@@ -15,6 +15,8 @@ export const projectFields = [
 type ProjectField = (typeof projectFields)[number][0];
 type Localized = Record<'en' | 'ar', string>;
 
+export type VisualTagline = { title: Localized; caption: Localized };
+
 export type PortfolioProject = Record<ProjectField, Localized> & {
   slug: string;
   number: string;
@@ -23,6 +25,8 @@ export type PortfolioProject = Record<ProjectField, Localized> & {
   image: string;
   featured: boolean;
   stack: string[];
+  /** Shown over the case-study artwork; the same words the illustration used to carry baked in. */
+  visualTagline?: VisualTagline;
 };
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
