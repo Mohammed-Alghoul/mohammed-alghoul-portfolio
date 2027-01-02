@@ -82,10 +82,6 @@ function initializePage() {
   let indicatorTarget = 0;
   let indicatorLast = 0;
   let indicatorPlaced = false;
-  let glide: HTMLElement | null = null;
-  let glideImage: HTMLImageElement | null = null;
-  let glideFrame = 0;
-  let glideX = 0, glideY = 0, glideTargetX = 0, glideTargetY = 0;
 
   /**
    * One gold bar under the nav, moved to the hovered, focused or current word
@@ -272,64 +268,13 @@ function initializePage() {
     root.classList.remove('has-reveal');
   }
 
-  /** The row's artwork lifts out of the card and follows the cursor (Dokan: the card grows from its row). */
-  function ensureGlide() {
-    if (glide && glide.isConnected) return;
-    glide = document.createElement('div');
-    glide.className = 'glide-preview';
-    glide.setAttribute('aria-hidden', 'true');
-    glideImage = document.createElement('img');
-    glideImage.alt = '';
-    glideImage.decoding = 'async';
-    glide.appendChild(glideImage);
-    document.body.appendChild(glide);
-  }
-  function glideStep() {
-    glideFrame = 0;
-    glideX += (glideTargetX - glideX) * .16;
-    glideY += (glideTargetY - glideY) * .16;
-    if (glide) glide.style.transform = `translate3d(${(glideX - 132).toFixed(2)}px, ${(glideY - 95).toFixed(2)}px, 0)`;
-    if (Math.abs(glideTargetX - glideX) > .4 || Math.abs(glideTargetY - glideY) > .4) glideFrame = requestAnimationFrame(glideStep);
-  }
-  function glideTo(x: number, y: number) {
-    glideTargetX = x;
-    glideTargetY = y;
-    if (!glideFrame) glideFrame = requestAnimationFrame(glideStep);
-  }
-
-  // A mouse lifts the preview out; a finger never does, so touch is untouched.
-  if (!reducedMotion.matches) {
-    for (const card of document.querySelectorAll<HTMLElement>('[data-card-link]')) {
-      const source = card.querySelector('img');
-      if (!source) continue;
-      card.addEventListener('pointerenter', (event) => {
-        const pointer = event as PointerEvent;
-        if (pointer.pointerType !== 'mouse') return;
-        ensureGlide();
-        if (glideImage) glideImage.src = source.currentSrc || source.src;
-        glideX = pointer.clientX;
-        glideY = pointer.clientY;
-        glideTo(pointer.clientX, pointer.clientY);
-        glide?.classList.add('is-on');
-      }, { signal });
-      card.addEventListener('pointermove', (event) => {
-        const pointer = event as PointerEvent;
-        if (pointer.pointerType !== 'mouse') return;
-        glideTo(pointer.clientX, pointer.clientY);
-      }, { signal });
-      card.addEventListener('pointerleave', () => glide?.classList.remove('is-on'), { signal });
-    }
-  }
-
   disposePage = () => {
     controller.abort();
     observer?.disconnect();
     cancelAnimationFrame(animationFrame);
-    cancelAnimationFrame(glideFrame);
     cancelAnimationFrame(indicatorFrame);
     indicatorFrame = 0;
     indicatorPlaced = false;
-    glide?.classList.remove('is-on');
   };
 }
 

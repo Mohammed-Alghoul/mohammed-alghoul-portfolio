@@ -51,4 +51,4 @@ Each one is demonstrated side by side with the usual way at `/motion-lab/`.
 
 ## Reduced motion
 
-`motion.css` and `site.ts` both check `prefers-reduced-motion`. When it is set: no reveals, no parallax, no glide preview, no spring, no clip reveal, transitions collapse to 1ms. The page still works, it just stops moving.
+`motion.css` and `site.ts` both check `prefers-reduced-motion`. When it is set: no reveals, no parallax, no spring, no clip reveal, transitions collapse to 1ms. The page still works, it just stops moving.

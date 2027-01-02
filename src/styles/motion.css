@@ -163,8 +163,7 @@ html[data-astro-transition]::view-transition-new(root) {
 /* ────────────────────────────────────────────────────────────────
    Smooth transitions (option set shown to Mohammed)
    1. the artwork travels from the card into the case study
-   2. the row's artwork lifts out and follows the cursor
-   3. sections rise into place and the artwork drifts with the page
+   2. sections rise into place and the artwork drifts with the page
    ──────────────────────────────────────────────────────────────── */
 
 /* 1 — one continuous move instead of a cut between two pages */
@@ -172,28 +171,7 @@ html[data-astro-transition]::view-transition-group(*) { animation-duration: 500m
 html[data-astro-transition]::view-transition-old(root) { animation-duration: 240ms; }
 html[data-astro-transition]::view-transition-new(root) { animation-duration: 500ms; }
 
-/* 2 — glide preview */
-.glide-preview {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  width: 264px;
-  height: 190px;
-  border-radius: 14px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0;
-  scale: .92;
-  transform: translate3d(-999px, -999px, 0);
-  box-shadow: 0 30px 64px -28px rgba(0, 0, 0, .8), 0 0 0 1px rgba(242, 195, 115, .2);
-  transition: opacity 230ms var(--ease-standard), scale 280ms var(--ease-settle);
-  will-change: transform, opacity;
-}
-.glide-preview.is-on { opacity: 1; scale: 1; }
-.glide-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-/* 3 — reveal + drift */
+/* 2 — reveal + drift */
 .has-reveal [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 26px, 0) scale(.994);
@@ -206,9 +184,6 @@ html[data-astro-transition]::view-transition-new(root) { animation-duration: 500
 .detail-visual img { scale: 1.05; translate: 0 var(--parallax, 0px); }
 .portrait-frame img { scale: 1.06; translate: 0 var(--parallax, 0px); }
 
-@media (prefers-reduced-motion: reduce) {
-  .glide-preview { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .has-reveal [data-reveal] { opacity: 1; transform: none; }
   .detail-visual img, .portrait-frame img { translate: none; }
