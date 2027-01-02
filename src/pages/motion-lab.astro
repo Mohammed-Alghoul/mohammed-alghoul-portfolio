@@ -1,0 +1,475 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Motion lab — Mohammed Alghoul"
+  description="The eight motion techniques from my notes, each shown the usual way next to the better way."
+  canonicalPath="/motion-lab/"
+>
+  <main class="motion-lab section-shell" id="top">
+    <header class="lab-intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en="MOTION NOTES" data-ar="ملاحظات الحركة">MOTION NOTES</span></p>
+      <h1 data-en="The same eight techniques, side by side" data-ar="نفس الثمانية، جنب بعض">The same eight techniques, side by side</h1>
+      <p class="lab-lead" data-en="Every demo below runs twice at the same moment: the usual way on top, the better way under it. This page is a reference for the site, not a page of the portfolio. The site itself uses 1, 2, 3, 4, 6 and 7; 5 and 8 are here because the portfolio has nothing to delete and nothing that loads." data-ar="كل تجربة تحت بتشتغل مرتين بنفس اللحظة: الطريقة العادية فوق، والأفضل تحتها. هاي صفحة مرجعية للموقع مش صفحة من البورتفوليو. الموقع بيستعمل 1 و2 و3 و4 و6 و7، أما 5 و8 فهون لأن البورتفوليو ما فيه شي بينحذف ولا شي بيتحمّل.">Every demo below runs twice at the same moment: the usual way on top, the better way under it. This page is a reference for the site, not a page of the portfolio. The site itself uses 1, 2, 3, 4, 6 and 7; 5 and 8 are here because the portfolio has nothing to delete and nothing that loads.</p>
+    </header>
+
+    <section class="lab-item" data-demo="1">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">01</span>
+        <h2 data-en="Spring instead of ease" data-ar="الزنبرك بدل الـ ease">Spring instead of ease</h2>
+        <p data-en="Same distance, same duration. The spring has weight and a small settle; the curve just stops." data-ar="نفس المسافة ونفس المدة، بس وحدة إلها وزن وارتداد خفيف.">Same distance, same duration. The spring has weight and a small settle; the curve just stops.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">ease-in-out · 400ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-track"></div><div class="lab-block" data-el></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">spring · stiffness 260 · damping 30</span></div>
+          <div class="lab-stage" data-stage><div class="lab-track"></div><div class="lab-block" data-el></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="2">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">02</span>
+        <h2 data-en="Staggered entrance" data-ar="الدخول المتتابع">Staggered entrance</h2>
+        <p data-en="Elements arrive one after another, 60ms apart, instead of all at once." data-ar="العناصر تدخل ورا بعض بفرق 60ms، مش كلها مع بعض.">Elements arrive one after another, 60ms apart, instead of all at once.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">all at once · 400ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-rows"><div class="lab-row" data-el><b>Dokan</b></div><div class="lab-row" data-el><b>Social Agent</b></div><div class="lab-row" data-el><b>Autoone</b></div><div class="lab-row" data-el><b>Barber</b></div></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">stagger 60ms · 12px · 260ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-rows"><div class="lab-row" data-el><b>Dokan</b></div><div class="lab-row" data-el><b>Social Agent</b></div><div class="lab-row" data-el><b>Autoone</b></div><div class="lab-row" data-el><b>Barber</b></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="3">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">03</span>
+        <h2 data-en="Clip-path reveal" data-ar="الكشف بالقص">Clip-path reveal</h2>
+        <p data-en="The text is uncovered like a curtain instead of fading in." data-ar="النص بينكشف زي الستارة، بدل ما يظهر ويختفي بلطف.">The text is uncovered like a curtain instead of fading in.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">fade · 400ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-headline" data-el><span>I build systems<br /><em>that work for you.</em></span></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">clip-path reveal · 520ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-headline" data-el><span>I build systems<br /><em>that work for you.</em></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="4">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">04</span>
+        <h2 data-en="The element itself travels" data-ar="العنصر نفسه بينتقل">The element itself travels</h2>
+        <p data-en="The card grows into the page frame instead of one page vanishing and another appearing. The site does this between a project card and its case study." data-ar="البطاقة بتكبر وبتصير الصفحة، بدل ما صفحة تختفي وصفحة تظهر. الموقع بيعملها بين كرت المشروع وصفحة المشروع.">The card grows into the page frame instead of one page vanishing and another appearing. The site does this between a project card and its case study.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">cut</span></div>
+          <div class="lab-stage" data-stage><div class="lab-mini"><div class="lab-thumb" data-el><div class="lab-inner"></div></div><div class="lab-slot"></div></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">FLIP · 420ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-mini"><div class="lab-thumb" data-el><div class="lab-inner"></div></div><div class="lab-slot"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="5">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">05</span>
+        <h2 data-en="The gap closes smoothly" data-ar="الفراغ بينقفل بنعومة">The gap closes smoothly</h2>
+        <p data-en="When a row is removed the rest slide into place instead of jumping. The site uses the same idea when an expertise panel opens." data-ar="لما ينحذف عنصر، الباقي بينزلق لمكانه بدل ما يقفز. الموقع بيستعمل نفس الفكرة لما ينفتح قسم الخبرة.">When a row is removed the rest slide into place instead of jumping. The site uses the same idea when an expertise panel opens.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">remove · jump</span></div>
+          <div class="lab-stage" data-stage><div class="lab-rows"><div class="lab-row" data-el><b>One</b></div><div class="lab-row" data-el><b>Two</b></div><div class="lab-row" data-el><b>Three</b></div><div class="lab-row" data-el><b>Four</b></div></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">layout animation · 320ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-rows"><div class="lab-row" data-el><b>One</b></div><div class="lab-row" data-el><b>Two</b></div><div class="lab-row" data-el><b>Three</b></div><div class="lab-row" data-el><b>Four</b></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="6">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">06</span>
+        <h2 data-en="Small touches" data-ar="لمسات صغيرة">Small touches</h2>
+        <p data-en="The button presses in, and the switch knob stretches while it travels. This is the part that sells the feel." data-ar="الزر بينضغط، والمفتاح بيتمدد وهو بينتقل. هاد اللي بيبيع الإحساس.">The button presses in, and the switch knob stretches while it travels. This is the part that sells the feel.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">no feedback</span></div>
+          <div class="lab-stage" data-stage><div class="lab-mini6"><button class="lab-btn" type="button" tabindex="-1" data-el>Send the message</button><div class="lab-toggle"><div class="lab-knob"></div></div></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">press .97 · 140ms · stretch</span></div>
+          <div class="lab-stage" data-stage><div class="lab-mini6"><button class="lab-btn" type="button" tabindex="-1" data-el>Send the message</button><div class="lab-toggle"><div class="lab-knob"></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="7">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">07</span>
+        <h2 data-en="Duration is the difference" data-ar="المدة هي الفرق">Duration is the difference</h2>
+        <p data-en="Same movement, same curve: 600ms reads slow, 220ms reads alive. This is the rule the whole site follows." data-ar="نفس الحركة ونفس المنحنى: 600ms بتبين بطيئة، 220ms بتبين حيّة. هاي القاعدة اللي ماشي عليها الموقع كله.">Same movement, same curve: 600ms reads slow, 220ms reads alive. This is the rule the whole site follows.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">600ms · ease-in-out</span></div>
+          <div class="lab-stage" data-stage><div class="lab-track"></div><div class="lab-block" data-el></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">220ms · cubic-bezier(.22,1,.36,1)</span></div>
+          <div class="lab-stage" data-stage><div class="lab-track"></div><div class="lab-block" data-el></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-item" data-demo="8">
+      <div class="lab-head">
+        <span class="lab-num" dir="ltr">08</span>
+        <h2 data-en="A skeleton instead of a spinner" data-ar="هيكل بدل دوّار">A skeleton instead of a spinner</h2>
+        <p data-en="Loading feels faster when the shape of the content arrives first. The portfolio has no loading state today, so this one is reference only." data-ar="التحميل بيبين أسرع لما تشوف شكل المحتوى قبل ما يوصل. البورتفوليو ما فيه حالة تحميل اليوم، فهي مرجع بس.">Loading feels faster when the shape of the content arrives first. The portfolio has no loading state today, so this one is reference only.</p>
+      </div>
+      <div class="lab-pair">
+        <div class="lab-panel plain">
+          <div class="lab-top"><span class="lab-tag" data-en="The usual way" data-ar="الطريقة العادية">The usual way</span><span class="lab-latin" dir="ltr">spinner · then jump</span></div>
+          <div class="lab-stage" data-stage><div class="lab-rows"><div class="lab-row" data-el><b>Item 1</b></div><div class="lab-row" data-el><b>Item 2</b></div><div class="lab-row" data-el><b>Item 3</b></div></div></div>
+        </div>
+        <div class="lab-panel good">
+          <div class="lab-top"><span class="lab-tag" data-en="The better way" data-ar="الطريقة الأفضل">The better way</span><span class="lab-latin" dir="ltr">skeleton · crossfade 260ms</span></div>
+          <div class="lab-stage" data-stage><div class="lab-rows"><div class="lab-row" data-el><b>Item 1</b></div><div class="lab-row" data-el><b>Item 2</b></div><div class="lab-row" data-el><b>Item 3</b></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lab-foot">
+      <p data-en="Motion rules: hover 120-180ms · menus 200-300ms · pages 350-500ms · stagger 40-70ms · entry travel 12px · one curve, cubic-bezier(.22,1,.36,1)." data-ar="قواعد الحركة: الهوفر 120-180ms · القوائم 200-300ms · الصفحات 350-500ms · التتابع 40-70ms · مسافة الدخول 12px · منحنى واحد cubic-bezier(.22,1,.36,1).">Motion rules: hover 120-180ms · menus 200-300ms · pages 350-500ms · stagger 40-70ms · entry travel 12px · one curve, cubic-bezier(.22,1,.36,1).</p>
+      <a class="text-link" href="/"><span data-en="Back to the portfolio" data-ar="رجع للبورتفوليو">Back to the portfolio</span><span class="link-arrow" aria-hidden="true"></span></a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .motion-lab { padding-block: clamp(96px, 12vw, 148px) clamp(64px, 9vw, 110px); }
+  .lab-intro { max-width: 780px; margin-bottom: clamp(40px, 6vw, 72px); }
+  .lab-intro h1 { margin: 10px 0 16px; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.14; letter-spacing: -.02em; }
+  .lab-lead { margin: 0; color: var(--muted); font-size: var(--fs-lead); line-height: 1.65; }
+  .lab-item { padding-block: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+  .lab-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin-bottom: 22px; align-items: baseline; }
+  .lab-num { grid-row: span 2; font-size: var(--fs-xs); font-weight: 700; color: var(--gold-light); letter-spacing: .08em; }
+  .lab-head h2 { margin: 0; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25; }
+  .lab-head p { grid-column: 2; margin: 0; max-width: 62ch; color: var(--muted); font-size: var(--fs-sm); line-height: 1.65; }
+  .lab-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lab-panel { display: flex; flex-direction: column; gap: 14px; min-height: 260px; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+  .lab-panel.good { border-color: rgba(203, 151, 72, .46); background: #1A1917; }
+  .lab-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .lab-tag { font-size: var(--fs-sm); font-weight: 700; color: var(--muted-dim); }
+  .lab-panel.good .lab-tag { color: var(--gold-light); }
+  .lab-latin { font-family: 'Manrope', sans-serif; font-size: var(--fs-2xs); color: var(--muted-dim); direction: ltr; unicode-bidi: isolate; }
+  .lab-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 180px; overflow: hidden; }
+  .lab-track { position: absolute; inset-inline: 18px; height: 2px; border-radius: 2px; background: var(--line); }
+  .lab-block { position: absolute; inset-inline-start: 18px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border-radius: 16px; background: linear-gradient(160deg, var(--gold-light), var(--gold)); box-shadow: 0 14px 30px -16px rgba(203, 151, 72, .8); }
+  .lab-rows { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .lab-row { display: flex; align-items: center; height: 46px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 11px; background: #20242A; font-size: var(--fs-sm); color: var(--muted); }
+  .lab-row b { color: var(--ink); font-weight: 600; }
+  .lab-headline { font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.25; text-align: center; }
+  .lab-headline em { color: var(--gold-light); font-style: normal; }
+  .lab-headline[data-el] { overflow: hidden; }
+  .lab-headline > span { display: block; }
+  .lab-mini { position: relative; width: 100%; height: 190px; }
+  .lab-mini6 { display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .lab-slot { position: absolute; inset-inline-end: 6px; top: 50%; width: 150px; height: 190px; margin-top: -95px; border: 1px dashed rgba(252, 244, 228, .18); border-radius: 14px; }
+  .lab-thumb { position: absolute; inset-inline-start: 6px; top: 50%; width: 78px; height: 98px; margin-top: -49px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(160deg, #2A2E36, #14171B); transform-origin: top left; }
+  .lab-inner { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(160deg, var(--gold-light), var(--gold)); }
+  .lab-btn { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 22px; border: 0; border-radius: 999px; background: var(--gold-light); color: #17130D; font-family: inherit; font-size: var(--fs-sm); font-weight: 700; }
+  .lab-toggle { position: relative; width: 76px; height: 42px; border: 1px solid var(--line); border-radius: 999px; background: #2A2E36; }
+  .lab-knob { position: absolute; top: 5px; inset-inline-start: 5px; width: 32px; height: 32px; border-radius: 50%; background: var(--gold-light); }
+  .lab-skeleton { height: 46px; border-radius: 11px; background: linear-gradient(90deg, #1E2228 25%, #262B33 37%, #1E2228 63%); background-size: 400% 100%; animation: lab-shimmer 1.2s linear infinite; }
+  .lab-spinner { width: 40px; height: 40px; border: 4px solid rgba(252, 244, 228, .18); border-top-color: var(--gold-light); border-radius: 50%; animation: lab-spin .7s linear infinite; }
+  @keyframes lab-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @keyframes lab-spin { to { transform: rotate(360deg); } }
+  .lab-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(36px, 5vw, 56px); padding-top: 26px; border-top: 1px solid var(--line); }
+  .lab-foot p { margin: 0; max-width: 62ch; color: var(--muted-dim); font-size: var(--fs-2xs); line-height: 1.7; }
+  @media (max-width: 860px) {
+    .lab-pair { grid-template-columns: 1fr; }
+    .lab-panel { min-height: 220px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lab-skeleton, .lab-spinner { animation: none; }
+  }
+</style>
+
+<script>
+  type Stage = HTMLElement;
+  const EASE_OUT = 'cubic-bezier(.22, 1, .36, 1)';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = 0;
+  let timeouts: number[] = [];
+
+  const later = (fn: () => void, ms: number) => { timeouts.push(window.setTimeout(fn, ms)); };
+
+  // The block starts at inset-inline-start, so the travel direction follows the page direction.
+  const distance = (stage: Stage) => {
+    const track = stage.querySelector<HTMLElement>('.lab-track');
+    const travel = track ? track.clientWidth - 64 : 200;
+    return getComputedStyle(stage).direction === 'rtl' ? -travel : travel;
+  };
+
+  function reset(stage: Stage, good: boolean, demo: number) {
+    const el = stage.querySelector<HTMLElement>('[data-el]');
+    if (!el) return;
+    switch (demo) {
+      case 1:
+      case 7:
+        el.style.transition = 'none';
+        el.style.transform = 'translateX(0)';
+        break;
+      case 2:
+        stage.querySelectorAll<HTMLElement>('[data-el]').forEach((row) => {
+          row.style.transition = 'none';
+          row.style.opacity = '0';
+          row.style.transform = 'translateY(12px)';
+        });
+        break;
+      case 3:
+        el.style.transition = 'none';
+        el.style.clipPath = good ? 'inset(0 0 100% 0)' : 'none';
+        el.style.opacity = good ? '1' : '0';
+        const inner = el.firstElementChild as HTMLElement | null;
+        if (inner) {
+          inner.style.transition = 'none';
+          inner.style.transform = good ? 'translateY(22px)' : 'translateY(0)';
+        }
+        break;
+      case 4:
+        el.style.transition = 'none';
+        el.style.transform = 'none';
+        break;
+      case 5:
+        stage.querySelectorAll<HTMLElement>('[data-el]').forEach((row) => {
+          row.style.transition = 'none';
+          row.style.transform = 'none';
+          row.style.display = '';
+          row.style.height = '';
+          row.style.opacity = '1';
+          row.style.marginBottom = '';
+          row.style.borderWidth = '1px';
+        });
+        break;
+      case 6: {
+        const knob = stage.querySelector<HTMLElement>('.lab-knob');
+        el.style.transition = 'none';
+        el.style.transform = 'scale(1)';
+        if (knob) {
+          knob.style.transition = 'none';
+          knob.style.insetInlineStart = '5px';
+          knob.style.width = '32px';
+        }
+        break;
+      }
+      case 8:
+        stage.querySelectorAll('[data-spinner]').forEach((node) => node.remove());
+        stage.querySelectorAll<HTMLElement>('[data-el]').forEach((row, index) => {
+          row.style.transition = 'none';
+          row.style.opacity = '0';
+          row.innerHTML = `<b>Item ${index + 1}</b>`;
+        });
+        break;
+    }
+  }
+
+  function run(stage: Stage, good: boolean, demo: number) {
+    const el = stage.querySelector<HTMLElement>('[data-el]');
+    if (!el) return;
+    switch (demo) {
+      case 1: {
+        const to = distance(stage);
+        if (!good) {
+          el.style.transition = 'transform 400ms ease-in-out';
+          el.style.transform = `translateX(${to}px)`;
+          return;
+        }
+        let x = 0;
+        let velocity = 0;
+        let last = performance.now();
+        const step = (now: number) => {
+          const dt = Math.min(0.032, (now - last) / 1000);
+          last = now;
+          const acceleration = (to - x) * 260 - velocity * 30;
+          velocity += acceleration * dt;
+          x += velocity * dt;
+          el.style.transform = `translateX(${x}px)`;
+          if (Math.abs(to - x) > 0.4 || Math.abs(velocity) > 0.4) requestAnimationFrame(step);
+          else el.style.transform = `translateX(${to}px)`;
+        };
+        requestAnimationFrame(step);
+        break;
+      }
+      case 2:
+        stage.querySelectorAll<HTMLElement>('[data-el]').forEach((row, index) => {
+          row.style.transition = good
+            ? `opacity 260ms ${EASE_OUT} ${index * 60}ms, transform 260ms ${EASE_OUT} ${index * 60}ms`
+            : 'opacity 400ms ease-in-out, transform 400ms ease-in-out';
+          row.style.opacity = '1';
+          row.style.transform = 'translateY(0)';
+        });
+        break;
+      case 3: {
+        const inner = el.firstElementChild as HTMLElement | null;
+        if (!good) {
+          el.style.transition = 'opacity 400ms ease-in-out';
+          el.style.clipPath = 'none';
+          el.style.opacity = '1';
+          return;
+        }
+        el.style.opacity = '1';
+        el.style.transition = `clip-path 520ms ${EASE_OUT}`;
+        el.style.clipPath = 'inset(0 0 0 0)';
+        if (inner) {
+          inner.style.transition = `transform 620ms ${EASE_OUT}`;
+          inner.style.transform = 'translateY(0)';
+        }
+        break;
+      }
+      case 4: {
+        const slot = stage.querySelector<HTMLElement>('.lab-slot');
+        if (!slot) return;
+        const from = el.getBoundingClientRect();
+        const to = slot.getBoundingClientRect();
+        el.style.transition = good ? `transform 420ms ${EASE_OUT}` : 'none';
+        el.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})`;
+        break;
+      }
+      case 5: {
+        const rows = [...stage.querySelectorAll<HTMLElement>('[data-el]')];
+        const gone = rows[1];
+        if (!gone) return;
+        if (!good) {
+          gone.style.display = 'none';
+          return;
+        }
+        const before = rows.map((row) => row.getBoundingClientRect().top);
+        gone.style.height = '0';
+        gone.style.opacity = '0';
+        gone.style.marginBottom = '-10px';
+        gone.style.borderWidth = '0';
+        const after = rows.map((row) => row.getBoundingClientRect().top);
+        rows.forEach((row, index) => {
+          if (row === gone) return;
+          const shift = before[index] - after[index];
+          if (!shift) return;
+          row.style.transition = 'none';
+          row.style.transform = `translateY(${shift}px)`;
+          requestAnimationFrame(() => {
+            row.style.transition = `transform 320ms ${EASE_OUT}`;
+            row.style.transform = 'none';
+          });
+        });
+        break;
+      }
+      case 6: {
+        const knob = stage.querySelector<HTMLElement>('.lab-knob');
+        if (!knob) return;
+        if (!good) {
+          el.style.transform = 'scale(.97)';
+          knob.style.insetInlineStart = '39px';
+          return;
+        }
+        el.style.transition = `transform 140ms ${EASE_OUT}`;
+        el.style.transform = 'scale(.97)';
+        later(() => { el.style.transform = 'scale(1)'; }, 150);
+        knob.style.transition = `inset-inline-start 220ms ${EASE_OUT}, width 220ms ${EASE_OUT}`;
+        knob.style.insetInlineStart = '39px';
+        knob.style.width = '26px';
+        later(() => { knob.style.width = '32px'; }, 230);
+        break;
+      }
+      case 8: {
+        const rows = [...stage.querySelectorAll<HTMLElement>('[data-el]')];
+        if (!good) {
+          rows.forEach((row) => { row.style.transition = 'none'; row.style.opacity = '0'; });
+          const spinner = document.createElement('div');
+          spinner.className = 'lab-spinner';
+          spinner.dataset.spinner = '1';
+          stage.appendChild(spinner);
+          later(() => {
+            spinner.remove();
+            rows.forEach((row) => { row.style.opacity = '1'; });
+          }, 1100);
+          return;
+        }
+        rows.forEach((row) => {
+          row.style.transition = 'none';
+          row.style.opacity = '1';
+          row.innerHTML = '<div class="lab-skeleton"></div>';
+        });
+        later(() => {
+          rows.forEach((row, index) => {
+            row.innerHTML = `<b>Item ${index + 1}</b>`;
+            row.style.transition = `opacity 260ms ${EASE_OUT}`;
+          });
+        }, 1100);
+        break;
+      }
+    }
+  }
+
+  function start() {
+    stop();
+    const items = [...document.querySelectorAll<HTMLElement>('.motion-lab [data-demo]')];
+    if (!items.length) return;
+    const cycle = () => {
+      timeouts.forEach((id) => window.clearTimeout(id));
+      timeouts = [];
+      items.forEach((item) => {
+        const demo = Number(item.dataset.demo);
+        const panels = [...item.querySelectorAll<HTMLElement>('.lab-stage')];
+        panels.forEach((stage, index) => {
+          const good = index === 1;
+          reset(stage, good, demo);
+          later(() => run(stage, good, demo), 120);
+        });
+      });
+    };
+    if (reduced.matches) {
+      items.forEach((item) => {
+        const demo = Number(item.dataset.demo);
+        item.querySelectorAll<HTMLElement>('.lab-stage').forEach((stage, index) => {
+          reset(stage, index === 1, demo);
+          run(stage, index === 1, demo);
+        });
+      });
+      return;
+    }
+    cycle();
+    timer = window.setInterval(cycle, 2600);
+  }
+
+  function stop() {
+    window.clearInterval(timer);
+    timer = 0;
+    timeouts.forEach((id) => window.clearTimeout(id));
+    timeouts = [];
+  }
+
+  document.addEventListener('astro:page-load', start);
+  document.addEventListener('astro:before-swap', stop);
+  if (document.readyState !== 'loading') start();
+  else document.addEventListener('DOMContentLoaded', start, { once: true });
+</script>
