@@ -59,6 +59,7 @@ function initializePage() {
   disposePage?.();
   translate(document);
   const root = document.documentElement;
+  root.removeAttribute('data-lang-pending');
   const controller = new AbortController();
   const { signal } = controller;
   const header = document.querySelector<HTMLElement>('[data-header]');
@@ -72,6 +73,24 @@ function initializePage() {
   const onProjects = window.location.pathname.startsWith('/projects');
   let animationFrame = 0;
   let menuOpen = false;
+  let hoveredLink: HTMLAnchorElement | null = null;
+  const parallaxTargets = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+  let glide: HTMLElement | null = null;
+  let glideImage: HTMLImageElement | null = null;
+  let glideFrame = 0;
+  let glideX = 0, glideY = 0, glideTargetX = 0, glideTargetY = 0;
+
+  /** One gold bar under the nav, moved to the hovered, focused or current word (Dokan's SlideRow pattern). */
+  function placeIndicator(link: HTMLAnchorElement | null | undefined) {
+    if (!desktopNav) return;
+    if (!link || !link.offsetWidth) {
+      desktopNav.classList.remove('has-indicator');
+      return;
+    }
+    desktopNav.classList.add('has-indicator');
+    desktopNav.style.setProperty('--nav-width', `${link.offsetWidth}px`);
+    desktopNav.style.setProperty('--nav-offset', `${link.offsetLeft}px`);
+  }
 
   function updateMenuLabel() {
     const arabic = language === 'ar';
@@ -79,6 +98,26 @@ function initializePage() {
       ? (arabic ? 'إغلاق القائمة' : 'Close navigation')
       : (arabic ? 'فتح القائمة' : 'Open navigation'));
   }
+
+  for (const link of navLinks) {
+    link.addEventListener('pointerenter', (event) => {
+      // Only a mouse moves the gold bar; a tap on a phone must not leave it behind.
+      if ((event as PointerEvent).pointerType !== 'mouse') return;
+      hoveredLink = link;
+      placeIndicator(link);
+    }, { signal });
+    link.addEventListener('focus', () => {
+      hoveredLink = link;
+      placeIndicator(link);
+    }, { signal });
+    link.addEventListener('blur', () => {
+      if (hoveredLink === link) hoveredLink = null;
+    }, { signal });
+  }
+  desktopNav?.addEventListener('pointerleave', () => {
+    hoveredLink = null;
+    requestUpdate();
+  }, { signal });
 
   function setMenu(open: boolean, restoreFocus = false) {
     menuOpen = open;
@@ -135,11 +174,16 @@ function initializePage() {
       }
     }
 
-    const active = navLinks[activeIndex];
-    if (desktopNav) {
-      desktopNav.style.setProperty('--nav-width', `${active?.offsetWidth ?? 0}px`);
-      if (active) desktopNav.style.setProperty('--nav-offset', `${active.offsetLeft}px`);
+    if (!reducedMotion.matches) {
+      for (const target of parallaxTargets) {
+        const rect = target.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
+        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        target.style.setProperty('--parallax', `${Math.max(-16, Math.min(16, offset * -26)).toFixed(2)}px`);
+      }
     }
+
+    placeIndicator(hoveredLink ?? navLinks[activeIndex] ?? navLinks[0]);
   }
 
   function requestUpdate() {
@@ -165,6 +209,11 @@ function initializePage() {
       }
     }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
     for (const node of revealNodes) {
+      const siblings = node.parentElement
+        ? [...node.parentElement.children].filter((child): child is HTMLElement => child instanceof HTMLElement && child.hasAttribute('data-reveal'))
+        : [];
+      const position = siblings.indexOf(node);
+      if (position > 0) node.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 90}ms`);
       if (node.getBoundingClientRect().top < window.innerHeight - 24) {
         node.classList.add('is-visible');
       } else {
@@ -175,10 +224,61 @@ function initializePage() {
     root.classList.remove('has-reveal');
   }
 
+  /** The row's artwork lifts out of the card and follows the cursor (Dokan: the card grows from its row). */
+  function ensureGlide() {
+    if (glide && glide.isConnected) return;
+    glide = document.createElement('div');
+    glide.className = 'glide-preview';
+    glide.setAttribute('aria-hidden', 'true');
+    glideImage = document.createElement('img');
+    glideImage.alt = '';
+    glideImage.decoding = 'async';
+    glide.appendChild(glideImage);
+    document.body.appendChild(glide);
+  }
+  function glideStep() {
+    glideFrame = 0;
+    glideX += (glideTargetX - glideX) * .16;
+    glideY += (glideTargetY - glideY) * .16;
+    if (glide) glide.style.transform = `translate3d(${(glideX - 132).toFixed(2)}px, ${(glideY - 95).toFixed(2)}px, 0)`;
+    if (Math.abs(glideTargetX - glideX) > .4 || Math.abs(glideTargetY - glideY) > .4) glideFrame = requestAnimationFrame(glideStep);
+  }
+  function glideTo(x: number, y: number) {
+    glideTargetX = x;
+    glideTargetY = y;
+    if (!glideFrame) glideFrame = requestAnimationFrame(glideStep);
+  }
+
+  // A mouse lifts the preview out; a finger never does, so touch is untouched.
+  if (!reducedMotion.matches) {
+    for (const card of document.querySelectorAll<HTMLElement>('[data-card-link]')) {
+      const source = card.querySelector('img');
+      if (!source) continue;
+      card.addEventListener('pointerenter', (event) => {
+        const pointer = event as PointerEvent;
+        if (pointer.pointerType !== 'mouse') return;
+        ensureGlide();
+        if (glideImage) glideImage.src = source.currentSrc || source.src;
+        glideX = pointer.clientX;
+        glideY = pointer.clientY;
+        glideTo(pointer.clientX, pointer.clientY);
+        glide?.classList.add('is-on');
+      }, { signal });
+      card.addEventListener('pointermove', (event) => {
+        const pointer = event as PointerEvent;
+        if (pointer.pointerType !== 'mouse') return;
+        glideTo(pointer.clientX, pointer.clientY);
+      }, { signal });
+      card.addEventListener('pointerleave', () => glide?.classList.remove('is-on'), { signal });
+    }
+  }
+
   disposePage = () => {
     controller.abort();
     observer?.disconnect();
     cancelAnimationFrame(animationFrame);
+    cancelAnimationFrame(glideFrame);
+    glide?.classList.remove('is-on');
   };
 }
 
