@@ -75,12 +75,24 @@ function initializePage() {
   let menuOpen = false;
   let hoveredLink: HTMLAnchorElement | null = null;
   const parallaxTargets = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+  const navIndicator = desktopNav?.querySelector<HTMLElement>('.nav-indicator') ?? null;
+  let indicatorFrame = 0;
+  let indicatorX = 0;
+  let indicatorVelocity = 0;
+  let indicatorTarget = 0;
+  let indicatorLast = 0;
+  let indicatorPlaced = false;
   let glide: HTMLElement | null = null;
   let glideImage: HTMLImageElement | null = null;
   let glideFrame = 0;
   let glideX = 0, glideY = 0, glideTargetX = 0, glideTargetY = 0;
 
-  /** One gold bar under the nav, moved to the hovered, focused or current word (Dokan's SlideRow pattern). */
+  /**
+   * One gold bar under the nav, moved to the hovered, focused or current word
+   * (Dokan's SlideRow pattern). The bar travels on a real spring: stiffness 260,
+   * damping 30: it arrives fast, then settles the last few pixels instead of
+   * sliding on a fixed curve. Reduced motion snaps it.
+   */
   function placeIndicator(link: HTMLAnchorElement | null | undefined) {
     if (!desktopNav) return;
     if (!link || !link.offsetWidth) {
@@ -89,7 +101,43 @@ function initializePage() {
     }
     desktopNav.classList.add('has-indicator');
     desktopNav.style.setProperty('--nav-width', `${link.offsetWidth}px`);
-    desktopNav.style.setProperty('--nav-offset', `${link.offsetLeft}px`);
+    const target = link.offsetLeft;
+    if (reducedMotion.matches || !navIndicator) {
+      cancelAnimationFrame(indicatorFrame);
+      indicatorFrame = 0;
+      indicatorX = target;
+      indicatorVelocity = 0;
+      navIndicator?.style.setProperty('transform', `translateX(${target}px)`);
+      indicatorPlaced = true;
+      return;
+    }
+    if (!indicatorPlaced) {
+      indicatorX = target;
+      indicatorVelocity = 0;
+      indicatorPlaced = true;
+      navIndicator.style.setProperty('transform', `translateX(${target}px)`);
+      return;
+    }
+    indicatorTarget = target;
+    if (!indicatorFrame) {
+      indicatorLast = performance.now();
+      indicatorFrame = requestAnimationFrame(stepIndicator);
+    }
+  }
+
+  function stepIndicator(now: number) {
+    const dt = Math.min(0.032, Math.max(0.001, (now - indicatorLast) / 1000));
+    indicatorLast = now;
+    const acceleration = (indicatorTarget - indicatorX) * 260 - indicatorVelocity * 30;
+    indicatorVelocity += acceleration * dt;
+    indicatorX += indicatorVelocity * dt;
+    navIndicator?.style.setProperty('transform', `translateX(${indicatorX.toFixed(2)}px)`);
+    if (Math.abs(indicatorTarget - indicatorX) > 0.4 || Math.abs(indicatorVelocity) > 0.6) {
+      indicatorFrame = requestAnimationFrame(stepIndicator);
+    } else {
+      indicatorFrame = 0;
+      navIndicator?.style.setProperty('transform', `translateX(${indicatorTarget}px)`);
+    }
   }
 
   function updateMenuLabel() {
@@ -197,7 +245,7 @@ function initializePage() {
   void document.fonts.ready.then(() => { if (!signal.aborted) requestUpdate(); });
   updateScroll();
 
-  const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-clip]');
   let observer: IntersectionObserver | undefined;
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     root.classList.add('has-reveal');
@@ -210,10 +258,10 @@ function initializePage() {
     }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
     for (const node of revealNodes) {
       const siblings = node.parentElement
-        ? [...node.parentElement.children].filter((child): child is HTMLElement => child instanceof HTMLElement && child.hasAttribute('data-reveal'))
+        ? [...node.parentElement.children].filter((child): child is HTMLElement => child instanceof HTMLElement && (child.hasAttribute('data-reveal') || child.hasAttribute('data-reveal-clip')))
         : [];
       const position = siblings.indexOf(node);
-      if (position > 0) node.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 90}ms`);
+      if (position > 0) node.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 60}ms`);
       if (node.getBoundingClientRect().top < window.innerHeight - 24) {
         node.classList.add('is-visible');
       } else {
@@ -278,6 +326,9 @@ function initializePage() {
     observer?.disconnect();
     cancelAnimationFrame(animationFrame);
     cancelAnimationFrame(glideFrame);
+    cancelAnimationFrame(indicatorFrame);
+    indicatorFrame = 0;
+    indicatorPlaced = false;
     glide?.classList.remove('is-on');
   };
 }
