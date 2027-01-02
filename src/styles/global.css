@@ -453,3 +453,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 360px) {
   .contact-section { grid-template-columns: minmax(0, 1fr) 74px; }
 }
+
+/* Below 560px the portrait stops competing with the headline: it moves to its own row
+   above the text, so the eyebrow and the name get the full width of the phone. */
+@media (max-width: 560px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'portrait' 'heading' 'details'; gap: 18px; }
+  .hero-art { width: 84px; justify-self: start; }
+  .portrait-frame { border-radius: 12px; }
+  .hero h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); }
+}
