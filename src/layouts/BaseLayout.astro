@@ -23,6 +23,25 @@ const canonical = new URL(canonicalPath, site);
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Apply a stored language before the first paint so Arabic never flashes English.
+      try {
+        if (localStorage.getItem('ma-portfolio-language') === 'ar') {
+          var root = document.documentElement;
+          root.lang = 'ar';
+          root.dir = 'rtl';
+          root.setAttribute('data-lang-pending', '');
+          // If the translation script never arrives, fall back to a clean English page
+          // instead of showing English text inside a right-to-left layout.
+          window.setTimeout(function () {
+            if (!root.hasAttribute('data-lang-pending')) return;
+            root.removeAttribute('data-lang-pending');
+            root.lang = 'en';
+            root.dir = 'ltr';
+          }, 2500);
+        }
+      } catch (error) { /* storage unavailable, keep the default language */ }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B0D11" />
     <meta name="description" content={description} />
