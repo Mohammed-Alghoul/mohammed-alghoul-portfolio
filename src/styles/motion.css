@@ -13,7 +13,7 @@
   background: linear-gradient(90deg, rgba(203, 151, 72, 0), var(--gold) 16%, var(--gold-light) 50%, var(--gold) 84%, rgba(203, 151, 72, 0));
   box-shadow: 0 0 10px rgba(242, 195, 115, .55);
   transform: translateX(var(--nav-offset, 0px));
-  transition: width 320ms var(--ease-sheet), transform 320ms var(--ease-sheet), opacity 200ms var(--ease-standard);
+  transition: width 320ms var(--ease-sheet), opacity 200ms var(--ease-standard);
   opacity: 0;
   pointer-events: none;
 }
@@ -212,4 +212,36 @@ html[data-astro-transition]::view-transition-new(root) { animation-duration: 500
 @media (prefers-reduced-motion: reduce) {
   .has-reveal [data-reveal] { opacity: 1; transform: none; }
   .detail-visual img, .portrait-frame img { translate: none; }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   The eight techniques from Mohammed's motion notes, where each one
+   lives in the site. 1, 2, 3, 4, 6 and 7 ship here; 5 and 8 are in
+   /motion-lab/ because the portfolio has no delete or loading state.
+   ──────────────────────────────────────────────────────────────── */
+
+/* 1 — spring. The gold bar under the nav is driven by spring physics in
+   site.ts (stiffness 260, damping 30): it arrives fast, then settles the
+   last few pixels instead of sliding on a fixed curve. Nothing else in the
+   site needs one. */
+/* 3 — clip-path reveal. Section headings are uncovered like a curtain
+   instead of fading in. 520ms, same curve as everything else. */
+.has-reveal [data-reveal-clip] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 520ms var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: clip-path;
+}
+.has-reveal [data-reveal-clip].is-visible { clip-path: inset(0 0 0 0); }
+
+/* 6 — micro-interactions. Press feedback on the small links, and the
+   language toggle gets a short settle instead of a hard swap. */
+.contact-social { transition: color var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-settle); }
+.contact-social:active { transform: scale(.97); }
+.text-link:active { transform: scale(.99); }
+.language-toggle:active { transform: scale(.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  .has-reveal [data-reveal-clip] { clip-path: none; transition: none; }
+  .contact-social:active, .text-link:active, .language-toggle:active { transform: none; }
 }
