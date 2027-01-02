@@ -15,6 +15,8 @@ export const projectFields = [
 type ProjectField = (typeof projectFields)[number][0];
 type Localized = Record<'en' | 'ar', string>;
 
+export type VisualTagline = { title: Localized; caption: Localized };
+
 export type PortfolioProject = Record<ProjectField, Localized> & {
   slug: string;
   number: string;
@@ -23,6 +25,8 @@ export type PortfolioProject = Record<ProjectField, Localized> & {
   image: string;
   featured: boolean;
   stack: string[];
+  /** Shown over the case-study artwork; the same words the illustration used to carry baked in. */
+  visualTagline?: VisualTagline;
 };
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -36,6 +40,10 @@ function hasText(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+function hasLocalizedText(value: unknown): value is Localized {
+  return isRecord(value) && hasText(value.en) && hasText(value.ar);
+}
+
 export function parseProjects(value: unknown): PortfolioProject[] {
   if (!Array.isArray(value)) throw new Error('Expected a project list');
 
@@ -44,7 +52,7 @@ export function parseProjects(value: unknown): PortfolioProject[] {
   for (const project of value) {
     if (!isRecord(project)) throw new Error('Expected a project entry');
 
-    const { slug, number, name, status, featured, stack, image } = project;
+    const { slug, number, name, status, featured, stack, image, visualTagline } = project;
     if (
       typeof slug !== 'string' || !slugPattern.test(slug) || slug.length > 64 || slugs.has(slug) ||
       typeof number !== 'string' || !/^\d{2,}$/.test(number) || numbers.has(number) ||
@@ -58,10 +66,17 @@ export function parseProjects(value: unknown): PortfolioProject[] {
     }
 
     for (const [key] of projectFields) {
-      const field = project[key];
-      if (!isRecord(field) || !hasText(field.en) || !hasText(field.ar)) {
+      if (!hasLocalizedText(project[key])) {
         throw new Error(`Missing bilingual project field: ${key}`);
       }
+    }
+
+    if (visualTagline !== undefined && (
+      !isRecord(visualTagline) ||
+      !hasLocalizedText(visualTagline.title) ||
+      !hasLocalizedText(visualTagline.caption)
+    )) {
+      throw new Error('Invalid bilingual artwork caption');
     }
 
     slugs.add(slug);

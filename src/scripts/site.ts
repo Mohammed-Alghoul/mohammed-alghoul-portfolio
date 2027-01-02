@@ -1,5 +1,6 @@
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
 import { translations } from '../data/i18n';
+import { createGoldFrame } from './gold-frame';
 
 type Language = 'en' | 'ar';
 const languageKey = 'ma-portfolio-language';
@@ -59,6 +60,7 @@ function initializePage() {
   disposePage?.();
   translate(document);
   const root = document.documentElement;
+  root.removeAttribute('data-lang-pending');
   const controller = new AbortController();
   const { signal } = controller;
   const header = document.querySelector<HTMLElement>('[data-header]');
@@ -72,6 +74,42 @@ function initializePage() {
   const onProjects = window.location.pathname.startsWith('/projects');
   let animationFrame = 0;
   let menuOpen = false;
+  let hoveredLink: HTMLAnchorElement | null = null;
+  let pressedIndex = -1;
+  let pressedUntil = 0;
+  const desktopFrame = createGoldFrame(desktopNav, reducedMotion);
+  const mobileFrame = createGoldFrame(mobileNav, reducedMotion);
+  const projectList = document.querySelector<HTMLElement>('[data-project-frame]');
+  const projectFrame = createGoldFrame(projectList, reducedMotion);
+  let framedProject: HTMLElement | null = null;
+
+  function showProject(project: HTMLElement | null) {
+    framedProject = project;
+    projectFrame.moveTo(project);
+  }
+
+  function showRequestedSection(link: HTMLAnchorElement, index: number) {
+    if (link.closest('[data-mobile-nav]')) mobileFrame.moveTo(link);
+    pressedIndex = index;
+    pressedUntil = performance.now() + 650;
+    desktopFrame.moveTo(navLinks[index] ?? null);
+    requestUpdate();
+  }
+
+  for (const project of projectList?.querySelectorAll<HTMLElement>('[data-card-link]') ?? []) {
+    project.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') showProject(project);
+    }, { signal });
+    project.addEventListener('focusin', () => showProject(project), { signal });
+    project.addEventListener('pointerdown', () => showProject(project), { signal });
+    project.addEventListener('click', () => showProject(project), { signal });
+  }
+  projectList?.addEventListener('pointerleave', () => {
+    if (!projectList.contains(document.activeElement)) showProject(null);
+  }, { signal });
+  projectList?.addEventListener('focusout', (event) => {
+    if (!(event.relatedTarget instanceof Node) || !projectList.contains(event.relatedTarget)) showProject(null);
+  }, { signal });
 
   function updateMenuLabel() {
     const arabic = language === 'ar';
@@ -80,6 +118,23 @@ function initializePage() {
       : (arabic ? 'فتح القائمة' : 'Open navigation'));
   }
 
+  for (const [index, link] of navLinks.entries()) {
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hoveredLink = link;
+      desktopFrame.moveTo(link);
+    }, { signal });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) desktopFrame.moveTo(link);
+    }, { signal });
+    link.addEventListener('blur', requestUpdate, { signal });
+    link.addEventListener('click', () => showRequestedSection(link, index), { signal });
+  }
+  desktopNav?.addEventListener('pointerleave', () => {
+    hoveredLink = null;
+    requestUpdate();
+  }, { signal });
+
   function setMenu(open: boolean, restoreFocus = false) {
     menuOpen = open;
     menuToggle?.setAttribute('aria-expanded', String(open));
@@ -87,7 +142,13 @@ function initializePage() {
     mobileNav?.toggleAttribute('inert', !open);
     document.body.classList.toggle('menu-open', open);
     updateMenuLabel();
-    if (open) mobileLinks[0]?.focus({ preventScroll: true });
+    if (open) {
+      const selected = mobileLinks.find((link) => link.hasAttribute('aria-current')) ?? mobileLinks[0];
+      mobileFrame.moveTo(selected ?? null);
+      requestAnimationFrame(() => {
+        if (menuOpen && !signal.aborted) selected?.focus({ preventScroll: true });
+      });
+    }
     if (restoreFocus) menuToggle?.focus({ preventScroll: true });
   }
 
@@ -100,8 +161,12 @@ function initializePage() {
   }, { signal });
 
   menuToggle?.addEventListener('click', () => setMenu(!menuOpen, menuOpen), { signal });
-  for (const link of mobileLinks) {
-    link.addEventListener('click', () => setMenu(false), { signal });
+  for (const [index, link] of mobileLinks.entries()) {
+    link.addEventListener('focus', () => mobileFrame.moveTo(link), { signal });
+    link.addEventListener('click', () => {
+      showRequestedSection(link, index);
+      setMenu(false);
+    }, { signal });
   }
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuOpen) {
@@ -135,11 +200,14 @@ function initializePage() {
       }
     }
 
-    const active = navLinks[activeIndex];
-    if (desktopNav) {
-      desktopNav.style.setProperty('--nav-width', `${active?.offsetWidth ?? 0}px`);
-      if (active) desktopNav.style.setProperty('--nav-offset', `${active.offsetLeft}px`);
+    const keyboardLink = navLinks.find((link) => link.matches(':focus-visible'));
+    const requestedLink = performance.now() < pressedUntil ? navLinks[pressedIndex] : undefined;
+    desktopFrame.moveTo(hoveredLink ?? keyboardLink ?? requestedLink ?? navLinks[activeIndex] ?? null);
+    if (menuOpen) {
+      const activeLink = mobileLinks.find((link) => link === document.activeElement) ?? mobileLinks[activeIndex] ?? mobileLinks[0];
+      mobileFrame.moveTo(activeLink ?? null);
     }
+    projectFrame.moveTo(framedProject);
   }
 
   function requestUpdate() {
@@ -153,7 +221,7 @@ function initializePage() {
   void document.fonts.ready.then(() => { if (!signal.aborted) requestUpdate(); });
   updateScroll();
 
-  const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-clip]');
   let observer: IntersectionObserver | undefined;
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     root.classList.add('has-reveal');
@@ -165,6 +233,11 @@ function initializePage() {
       }
     }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
     for (const node of revealNodes) {
+      const siblings = node.parentElement
+        ? [...node.parentElement.children].filter((child): child is HTMLElement => child instanceof HTMLElement && (child.hasAttribute('data-reveal') || child.hasAttribute('data-reveal-clip')))
+        : [];
+      const position = siblings.indexOf(node);
+      if (position > 0) node.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 60}ms`);
       if (node.getBoundingClientRect().top < window.innerHeight - 24) {
         node.classList.add('is-visible');
       } else {

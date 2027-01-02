@@ -135,6 +135,7 @@ form.addEventListener('submit', async (event) => {
     key, { ar: value(`${key}.ar`), en: value(`${key}.en`) },
   ]));
   const updated = {
+    ...existing,
     slug,
     number: existing?.number ?? String(nextNumber).padStart(2, '0'),
     name: value('name'),

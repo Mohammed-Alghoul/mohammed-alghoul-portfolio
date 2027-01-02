@@ -17,7 +17,7 @@ const title = `${project.name} — Mohammed Alghoul`;
     <section class="detail-hero">
       <div class="detail-heading" data-reveal>
         <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span></p>
-        <h1><bdi>{project.name}</bdi><span>.</span></h1>
+        <h1 transition:name={`work-title-${project.slug}`} transition:animate="none"><bdi>{project.name}</bdi></h1>
         <h2 data-en={project.detailTitle.en} data-ar={project.detailTitle.ar}>{project.detailTitle.en}</h2>
         <p class="detail-intro" data-en={project.detailIntro.en} data-ar={project.detailIntro.ar}>{project.detailIntro.en}</p>
         <div class="detail-status"><span class={`status-dot status-${project.status}`}></span><span data-i18n={project.status === 'live' ? 'work.live' : 'work.building'}>{project.status === 'live' ? 'Deployed' : 'In progress'}</span></div>

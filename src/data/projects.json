@@ -5,6 +5,10 @@
     "name": "DOKAN",
     "status": "live",
     "image": "/visuals/dokan.svg",
+    "visualTagline": {
+      "title": { "en": "Local first / Always ready", "ar": "محلي أولًا / جاهز دائمًا" },
+      "caption": { "en": "A digital ledger for the everyday shop", "ar": "دفتر حسابات رقمي للدكان اليومي" }
+    },
     "featured": true,
     "category": {
       "en": "Android / Offline-first",
@@ -64,6 +68,10 @@
     "name": "BARBER",
     "status": "building",
     "image": "/visuals/barber.svg",
+    "visualTagline": {
+      "title": { "en": "Beyond the booking", "ar": "أبعد من الحجز" },
+      "caption": { "en": "Service / people / operations", "ar": "خدمة / أشخاص / عمليات" }
+    },
     "featured": true,
     "category": {
       "en": "SaaS / Service operations",
@@ -121,6 +129,10 @@
     "name": "AI SOCIAL SYSTEM",
     "status": "building",
     "image": "/visuals/agent.svg",
+    "visualTagline": {
+      "title": { "en": "Automation with human control", "ar": "أتمتة تحت سيطرة الإنسان" },
+      "caption": { "en": "Plan / create / review / learn", "ar": "تخطيط / إنشاء / مراجعة / تعلّم" }
+    },
     "featured": true,
     "category": {
       "en": "AI / Workflow automation",
