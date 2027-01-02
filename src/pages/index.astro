@@ -32,7 +32,7 @@ const featuredProjects = projects.filter((project) => project.featured);
 
     <section class="work-section section-shell" id="work">
       <div class="section-heading heading-row" data-reveal>
-        <h2 data-i18n="work.eyebrow">Selected work</h2>
+        <h2 data-i18n="work.eyebrow" data-reveal-clip>Selected work</h2>
         <p data-i18n="work.intro">A selection of products and systems I have designed, built or taken through real-world testing.</p>
       </div>
       <div class="project-list">
@@ -44,7 +44,7 @@ const featuredProjects = projects.filter((project) => project.featured);
                 <span class="project-category" data-en={project.category.en} data-ar={project.category.ar}>{project.category.en}</span>
                 <span class={`status-dot status-${project.status}`} aria-hidden="true"></span>
               </div>
-              <h3 dir="auto">{project.name}</h3>
+              <h3 dir="auto" transition:name={`work-title-${project.slug}`} transition:animate="none">{project.name}</h3>
               <p data-en={project.summary.en} data-ar={project.summary.ar}>{project.summary.en}</p>
               <div class="project-bottomline">
                 <span class="project-status" data-i18n={project.status === 'live' ? 'work.live' : 'work.building'}>{project.status === 'live' ? 'Deployed' : 'In progress'}</span>
@@ -61,7 +61,7 @@ const featuredProjects = projects.filter((project) => project.featured);
 
     <section class="expertise-section section-shell" id="expertise" aria-labelledby="expertise-title">
       <div class="section-heading" data-reveal>
-        <h2 id="expertise-title" data-i18n="expertise.eyebrow">What I build</h2>
+        <h2 id="expertise-title" data-i18n="expertise.eyebrow" data-reveal-clip>What I build</h2>
       </div>
       <div class="expertise-list" data-reveal>
         {expertise.items.map((item, index) => {
@@ -91,7 +91,7 @@ const featuredProjects = projects.filter((project) => project.featured);
 
     <section class="process-section section-shell" id="intro" aria-labelledby="process-title">
       <div class="section-heading heading-row" data-reveal>
-        <h2 id="process-title" data-i18n="process.eyebrow">How I work</h2>
+        <h2 id="process-title" data-i18n="process.eyebrow" data-reveal-clip>How I work</h2>
         <p data-i18n="intro.body">{intro.body}</p>
       </div>
       <ol class="process-grid" data-reveal>
@@ -107,7 +107,7 @@ const featuredProjects = projects.filter((project) => project.featured);
 
     <section class="about-section section-shell" id="about" aria-labelledby="about-title">
       <div class="about-copy" data-reveal>
-        <h2 id="about-title" data-i18n="about.eyebrow">About me</h2>
+        <h2 id="about-title" data-i18n="about.eyebrow" data-reveal-clip>About me</h2>
         <p data-i18n="about.body">I’m Mohammed Alghoul, a software engineer and product builder from Gaza. I design and build software, SaaS products and intelligent workflows around how people actually work.</p>
       </div>
       <div class="about-company" data-reveal>
@@ -120,7 +120,7 @@ const featuredProjects = projects.filter((project) => project.featured);
     <section class="contact-section section-shell" id="contact" aria-labelledby="contact-title">
       <div class="contact-copy" data-reveal>
         <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="nav.contact">Contact</span></p>
-        <h2 id="contact-title"><span data-i18n="contact.title">Let’s build</span><br /><em data-i18n="contact.highlight">something useful.</em></h2>
+        <h2 id="contact-title" data-reveal-clip><span data-i18n="contact.title">Let’s build</span><br /><em data-i18n="contact.highlight">something useful.</em></h2>
         <p class="contact-description" data-i18n="contact.body">Have a product idea, a workflow that needs simplifying, or a system you want to bring to life? I would like to hear about it.</p>
         <a class="button button-primary contact-primary" href={contact.whatsapp} target="_blank" rel="noopener noreferrer"><span data-i18n="contact.start">Chat on WhatsApp</span><span class="link-arrow" aria-hidden="true"></span></a>
       </div>
