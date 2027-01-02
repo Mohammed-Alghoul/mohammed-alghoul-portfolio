@@ -35,7 +35,8 @@ const featuredProjects = projects.filter((project) => project.featured);
         <h2 data-i18n="work.eyebrow" data-reveal-clip>Selected work</h2>
         <p data-i18n="work.intro">A selection of products and systems I have designed, built or taken through real-world testing.</p>
       </div>
-      <div class="project-list">
+      <div class="project-list" data-project-frame>
+        <span class="gold-frame project-frame" data-gold-frame aria-hidden="true"></span>
         {featuredProjects.map((project) => (
           <a class="project-row" data-card-link href={`/projects/${project.slug}/`} data-reveal>
             <ProjectArtwork project={project} class="project-visual" />

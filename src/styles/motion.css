@@ -1,38 +1,44 @@
-:root {
-}
+.desktop-nav, [data-project-frame] { position: relative; }
+.desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 11px; white-space: nowrap; }
+:is(.desktop-nav, .mobile-nav) a { position: relative; z-index: 1; }
+:is(.desktop-nav, .mobile-nav) a[aria-current] { color: var(--gold-light); }
 
-.desktop-nav { position: relative; }
-.desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
-.desktop-nav a[aria-current], .mobile-nav a[aria-current] { color: var(--gold-light); }
-.nav-indicator {
+.gold-frame {
   position: absolute;
-  inset: auto auto 2px 0;
-  height: 2px;
-  width: var(--nav-width, 0);
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(203, 151, 72, 0), var(--gold) 16%, var(--gold-light) 50%, var(--gold) 84%, rgba(203, 151, 72, 0));
-  box-shadow: 0 0 10px rgba(242, 195, 115, .55);
-  transform: translateX(var(--nav-offset, 0px));
-  transition: width 320ms var(--ease-sheet), opacity 200ms var(--ease-standard);
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
   opacity: 0;
+  border: 1px solid rgba(203, 151, 72, .45);
   pointer-events: none;
 }
-.desktop-nav.has-indicator .nav-indicator { opacity: 1; }
-.nav-indicator::after {
+.gold-frame.is-ready { opacity: 1; }
+.nav-frame { border-radius: 10px; background: rgba(203, 151, 72, .085); }
+.project-frame { border-radius: 15px; z-index: 2; box-shadow: 0 5px 24px rgba(203, 151, 72, .13); }
+.gold-frame.can-travel {
+  transition:
+    transform var(--dur-frame) var(--ease-standard),
+    width var(--dur-frame) var(--ease-standard),
+    height var(--dur-frame) var(--ease-standard);
+}
+
+@property --frame-trace {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+.gold-frame::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -1px;
   border-radius: inherit;
-  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent);
-  background-repeat: no-repeat;
-  background-size: 55% 100%;
-  background-position: -60% 0;
-  animation: nav-shine 4.2s var(--ease-sheet) infinite;
+  padding: 1px;
+  background: conic-gradient(from -88deg, var(--gold-light) var(--frame-trace), transparent var(--frame-trace));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
-@keyframes nav-shine {
-  0%, 45% { background-position: -60% 0; }
-  75%, 100% { background-position: 165% 0; }
-}
+.gold-frame.is-tracing::after { animation: trace-frame var(--dur-frame) var(--ease-standard) both; }
+@keyframes trace-frame { from { --frame-trace: 65deg; } to { --frame-trace: 360deg; } }
 
 .language-toggle, .menu-toggle { min-width: 44px; min-height: 44px; }
 .portfolio-page :is(a, summary, button) {
@@ -59,13 +65,11 @@
   background-color: #1B1A18;
   box-shadow: 0 0 0 1px rgba(242, 195, 115, .42), 0 6px 23px rgba(203, 151, 72, .1);
 }
-:is(.project-row, .all-project-row):is(:active, .is-activating) { scale: .995; }
 .expertise-item:has(summary:focus-visible) { border-color: var(--gold-light); }
 .expertise-toggle::after { transition: transform var(--motion-ui) var(--ease-settle); }
 
 @media (hover: hover) and (pointer: fine) {
   :is(.project-row, .all-project-row, .expertise-item):hover { border-color: var(--gold); }
-  :is(.project-row, .all-project-row):hover { transform: translateY(-2px); }
   .project-row:hover .project-visual img,
   .all-project-row:hover img { transform: scale(1.035); }
   .project-row:hover .project-cta .link-arrow,
@@ -136,9 +140,9 @@ html[data-astro-transition]::view-transition-new(root) {
 @media (max-width: 720px) {
   .mobile-nav {
     transform: translateY(-12px);
-    transition: opacity .23s ease, transform var(--motion-ui) var(--ease-settle), visibility var(--motion-ui);
+    transition: opacity .23s ease, transform var(--motion-ui) var(--ease-settle), visibility 0s linear var(--motion-ui);
   }
-  .mobile-nav.is-open { transform: translateY(0); }
+  .mobile-nav.is-open { transform: translateY(0); transition-delay: 0s; }
   .mobile-nav a {
     opacity: 0;
     transform: translateY(-6px);
@@ -152,6 +156,7 @@ html[data-astro-transition]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gold-frame.can-travel, .gold-frame.is-tracing::after { transition: none; animation: none; }
   .expertise-item::details-content { transition: none; }
   :is(.project-row, .all-project-row, .expertise-item):hover { transform: none; }
   .project-row:hover .project-visual img, .all-project-row:hover img { transform: none; }
@@ -163,7 +168,7 @@ html[data-astro-transition]::view-transition-new(root) {
 /* ────────────────────────────────────────────────────────────────
    Smooth transitions (option set shown to Mohammed)
    1. the artwork travels from the card into the case study
-   2. sections rise into place and the artwork drifts with the page
+   2. sections rise into place
    ──────────────────────────────────────────────────────────────── */
 
 /* 1 — one continuous move instead of a cut between two pages */
@@ -171,7 +176,7 @@ html[data-astro-transition]::view-transition-group(*) { animation-duration: 500m
 html[data-astro-transition]::view-transition-old(root) { animation-duration: 240ms; }
 html[data-astro-transition]::view-transition-new(root) { animation-duration: 500ms; }
 
-/* 2 — reveal + drift */
+/* 2 — reveal */
 .has-reveal [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 26px, 0) scale(.994);
@@ -181,12 +186,9 @@ html[data-astro-transition]::view-transition-new(root) { animation-duration: 500
 }
 .has-reveal [data-reveal].is-visible,
 .has-reveal [data-reveal]:focus-within { opacity: 1; transform: none; }
-.detail-visual img { scale: 1.05; translate: 0 var(--parallax, 0px); }
-.portrait-frame img { scale: 1.06; translate: 0 var(--parallax, 0px); }
 
 @media (prefers-reduced-motion: reduce) {
   .has-reveal [data-reveal] { opacity: 1; transform: none; }
-  .detail-visual img, .portrait-frame img { translate: none; }
 }
 
 /* ────────────────────────────────────────────────────────────────
@@ -195,10 +197,6 @@ html[data-astro-transition]::view-transition-new(root) { animation-duration: 500
    /motion-lab/ because the portfolio has no delete or loading state.
    ──────────────────────────────────────────────────────────────── */
 
-/* 1 — spring. The gold bar under the nav is driven by spring physics in
-   site.ts (stiffness 260, damping 30): it arrives fast, then settles the
-   last few pixels instead of sliding on a fixed curve. Nothing else in the
-   site needs one. */
 /* 3 — clip-path reveal. Section headings are uncovered like a curtain
    instead of fading in. 520ms, same curve as everything else. */
 .has-reveal [data-reveal-clip] {

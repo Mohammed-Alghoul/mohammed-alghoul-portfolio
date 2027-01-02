@@ -7,7 +7,8 @@ import { projects } from '../../data/projects';
   <main class="all-projects section-shell" id="top">
     <a class="back-link" href="/"><span>←</span><span data-i18n="nav.home">Back to home</span></a>
     <div class="all-projects-heading" data-reveal><p class="eyebrow" data-i18n="work.eyebrow">Selected work</p><h1 data-reveal-clip><span data-i18n="work.catalogue">Projects</span></h1><p data-i18n="work.intro">A selection of products and systems I have designed, built or taken through real-world testing.</p></div>
-    <div class="all-projects-list">
+    <div class="all-projects-list" data-project-frame>
+        <span class="gold-frame project-frame" data-gold-frame aria-hidden="true"></span>
       {projects.map((project) => (
         <a class="all-project-row" data-card-link href={`/projects/${project.slug}/`} data-reveal>
           <ProjectArtwork project={project} class="all-project-visual" />

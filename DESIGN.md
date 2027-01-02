@@ -15,6 +15,7 @@ Defined once in `src/styles/global.css` under `:root`. Nothing hard-codes a dura
 | `--dur-ui` | 220ms | buttons, rows, panels, the menu |
 | `--dur-enter` | 320ms | elements arriving into the page |
 | `--dur-page` | 410ms | page transitions |
+| `--dur-frame` | 500ms | selected navigation links and project cards |
 | `--ease-standard` | `cubic-bezier(.22, 1, .36, 1)` | everything, unless there is a reason |
 | `--ease-enter` | `cubic-bezier(.05, .7, .1, 1)` | entrances only |
 | `--ease-exit` | `cubic-bezier(.3, 0, .8, .15)` | exits only |
@@ -33,7 +34,7 @@ Rules that follow from the tokens:
 
 Each one is demonstrated side by side with the usual way at `/motion-lab/`.
 
-1. **Spring physics** — `الزنبرك`. The gold bar under the nav is driven by a real spring in `src/scripts/site.ts`: stiffness 260, damping 30. It arrives fast and settles the last few pixels instead of sliding on a fixed curve. That is the only spring on the site.
+1. **Travelling frame** — `الإطار المتنقّل`. The header and project list move a single outline between items. The outline traces in as it moves, and snaps into position when reduced motion is enabled. Spring physics remains a comparison in the motion lab.
 2. **Staggered entrance** — `الدخول المتتابع`. Rows and sections arrive one after another, 60ms apart, 12px of travel, 260ms each. See `data-reveal` and `--reveal-delay` in `motion.css`.
 3. **Clip-path reveal** — `الكشف بالقص`. Section headings are uncovered by a curtain (`inset(0 0 100% 0)` to `inset(0 0 0 0)`, 520ms) instead of fading. See `[data-reveal-clip]`.
 4. **Shared element / FLIP** — `العنصر نفسه بينتقل`. A project's artwork and title keep the same `transition:name` on the card and on the case study, so the element travels instead of one page replacing another.
@@ -51,4 +52,4 @@ Each one is demonstrated side by side with the usual way at `/motion-lab/`.
 
 ## Reduced motion
 
-`motion.css` and `site.ts` both check `prefers-reduced-motion`. When it is set: no reveals, no parallax, no spring, no clip reveal, transitions collapse to 1ms. The page still works, it just stops moving.
+`motion.css` and `site.ts` both check `prefers-reduced-motion`. When it is set: no reveals, no travelling frame animation, no clip reveal, transitions collapse to 1ms. The page still works, it just stops moving.

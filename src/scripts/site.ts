@@ -1,5 +1,6 @@
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
 import { translations } from '../data/i18n';
+import { createGoldFrame } from './gold-frame';
 
 type Language = 'en' | 'ar';
 const languageKey = 'ma-portfolio-language';
@@ -74,67 +75,41 @@ function initializePage() {
   let animationFrame = 0;
   let menuOpen = false;
   let hoveredLink: HTMLAnchorElement | null = null;
-  const parallaxTargets = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
-  const navIndicator = desktopNav?.querySelector<HTMLElement>('.nav-indicator') ?? null;
-  let indicatorFrame = 0;
-  let indicatorX = 0;
-  let indicatorVelocity = 0;
-  let indicatorTarget = 0;
-  let indicatorLast = 0;
-  let indicatorPlaced = false;
+  let pressedIndex = -1;
+  let pressedUntil = 0;
+  const desktopFrame = createGoldFrame(desktopNav, reducedMotion);
+  const mobileFrame = createGoldFrame(mobileNav, reducedMotion);
+  const projectList = document.querySelector<HTMLElement>('[data-project-frame]');
+  const projectFrame = createGoldFrame(projectList, reducedMotion);
+  let framedProject: HTMLElement | null = null;
 
-  /**
-   * One gold bar under the nav, moved to the hovered, focused or current word
-   * (Dokan's SlideRow pattern). The bar travels on a real spring: stiffness 260,
-   * damping 30: it arrives fast, then settles the last few pixels instead of
-   * sliding on a fixed curve. Reduced motion snaps it.
-   */
-  function placeIndicator(link: HTMLAnchorElement | null | undefined) {
-    if (!desktopNav) return;
-    if (!link || !link.offsetWidth) {
-      desktopNav.classList.remove('has-indicator');
-      return;
-    }
-    desktopNav.classList.add('has-indicator');
-    desktopNav.style.setProperty('--nav-width', `${link.offsetWidth}px`);
-    const target = link.offsetLeft;
-    if (reducedMotion.matches || !navIndicator) {
-      cancelAnimationFrame(indicatorFrame);
-      indicatorFrame = 0;
-      indicatorX = target;
-      indicatorVelocity = 0;
-      navIndicator?.style.setProperty('transform', `translateX(${target}px)`);
-      indicatorPlaced = true;
-      return;
-    }
-    if (!indicatorPlaced) {
-      indicatorX = target;
-      indicatorVelocity = 0;
-      indicatorPlaced = true;
-      navIndicator.style.setProperty('transform', `translateX(${target}px)`);
-      return;
-    }
-    indicatorTarget = target;
-    if (!indicatorFrame) {
-      indicatorLast = performance.now();
-      indicatorFrame = requestAnimationFrame(stepIndicator);
-    }
+  function showProject(project: HTMLElement | null) {
+    framedProject = project;
+    projectFrame.moveTo(project);
   }
 
-  function stepIndicator(now: number) {
-    const dt = Math.min(0.032, Math.max(0.001, (now - indicatorLast) / 1000));
-    indicatorLast = now;
-    const acceleration = (indicatorTarget - indicatorX) * 260 - indicatorVelocity * 30;
-    indicatorVelocity += acceleration * dt;
-    indicatorX += indicatorVelocity * dt;
-    navIndicator?.style.setProperty('transform', `translateX(${indicatorX.toFixed(2)}px)`);
-    if (Math.abs(indicatorTarget - indicatorX) > 0.4 || Math.abs(indicatorVelocity) > 0.6) {
-      indicatorFrame = requestAnimationFrame(stepIndicator);
-    } else {
-      indicatorFrame = 0;
-      navIndicator?.style.setProperty('transform', `translateX(${indicatorTarget}px)`);
-    }
+  function showRequestedSection(link: HTMLAnchorElement, index: number) {
+    if (link.closest('[data-mobile-nav]')) mobileFrame.moveTo(link);
+    pressedIndex = index;
+    pressedUntil = performance.now() + 650;
+    desktopFrame.moveTo(navLinks[index] ?? null);
+    requestUpdate();
   }
+
+  for (const project of projectList?.querySelectorAll<HTMLElement>('[data-card-link]') ?? []) {
+    project.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') showProject(project);
+    }, { signal });
+    project.addEventListener('focusin', () => showProject(project), { signal });
+    project.addEventListener('pointerdown', () => showProject(project), { signal });
+    project.addEventListener('click', () => showProject(project), { signal });
+  }
+  projectList?.addEventListener('pointerleave', () => {
+    if (!projectList.contains(document.activeElement)) showProject(null);
+  }, { signal });
+  projectList?.addEventListener('focusout', (event) => {
+    if (!(event.relatedTarget instanceof Node) || !projectList.contains(event.relatedTarget)) showProject(null);
+  }, { signal });
 
   function updateMenuLabel() {
     const arabic = language === 'ar';
@@ -143,20 +118,17 @@ function initializePage() {
       : (arabic ? 'فتح القائمة' : 'Open navigation'));
   }
 
-  for (const link of navLinks) {
+  for (const [index, link] of navLinks.entries()) {
     link.addEventListener('pointerenter', (event) => {
-      // Only a mouse moves the gold bar; a tap on a phone must not leave it behind.
-      if ((event as PointerEvent).pointerType !== 'mouse') return;
+      if (event.pointerType !== 'mouse') return;
       hoveredLink = link;
-      placeIndicator(link);
+      desktopFrame.moveTo(link);
     }, { signal });
     link.addEventListener('focus', () => {
-      hoveredLink = link;
-      placeIndicator(link);
+      if (link.matches(':focus-visible')) desktopFrame.moveTo(link);
     }, { signal });
-    link.addEventListener('blur', () => {
-      if (hoveredLink === link) hoveredLink = null;
-    }, { signal });
+    link.addEventListener('blur', requestUpdate, { signal });
+    link.addEventListener('click', () => showRequestedSection(link, index), { signal });
   }
   desktopNav?.addEventListener('pointerleave', () => {
     hoveredLink = null;
@@ -170,7 +142,13 @@ function initializePage() {
     mobileNav?.toggleAttribute('inert', !open);
     document.body.classList.toggle('menu-open', open);
     updateMenuLabel();
-    if (open) mobileLinks[0]?.focus({ preventScroll: true });
+    if (open) {
+      const selected = mobileLinks.find((link) => link.hasAttribute('aria-current')) ?? mobileLinks[0];
+      mobileFrame.moveTo(selected ?? null);
+      requestAnimationFrame(() => {
+        if (menuOpen && !signal.aborted) selected?.focus({ preventScroll: true });
+      });
+    }
     if (restoreFocus) menuToggle?.focus({ preventScroll: true });
   }
 
@@ -183,8 +161,12 @@ function initializePage() {
   }, { signal });
 
   menuToggle?.addEventListener('click', () => setMenu(!menuOpen, menuOpen), { signal });
-  for (const link of mobileLinks) {
-    link.addEventListener('click', () => setMenu(false), { signal });
+  for (const [index, link] of mobileLinks.entries()) {
+    link.addEventListener('focus', () => mobileFrame.moveTo(link), { signal });
+    link.addEventListener('click', () => {
+      showRequestedSection(link, index);
+      setMenu(false);
+    }, { signal });
   }
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuOpen) {
@@ -218,16 +200,14 @@ function initializePage() {
       }
     }
 
-    if (!reducedMotion.matches) {
-      for (const target of parallaxTargets) {
-        const rect = target.getBoundingClientRect();
-        if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
-        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        target.style.setProperty('--parallax', `${Math.max(-16, Math.min(16, offset * -26)).toFixed(2)}px`);
-      }
+    const keyboardLink = navLinks.find((link) => link.matches(':focus-visible'));
+    const requestedLink = performance.now() < pressedUntil ? navLinks[pressedIndex] : undefined;
+    desktopFrame.moveTo(hoveredLink ?? keyboardLink ?? requestedLink ?? navLinks[activeIndex] ?? null);
+    if (menuOpen) {
+      const activeLink = mobileLinks.find((link) => link === document.activeElement) ?? mobileLinks[activeIndex] ?? mobileLinks[0];
+      mobileFrame.moveTo(activeLink ?? null);
     }
-
-    placeIndicator(hoveredLink ?? navLinks[activeIndex] ?? navLinks[0]);
+    projectFrame.moveTo(framedProject);
   }
 
   function requestUpdate() {
@@ -272,9 +252,6 @@ function initializePage() {
     controller.abort();
     observer?.disconnect();
     cancelAnimationFrame(animationFrame);
-    cancelAnimationFrame(indicatorFrame);
-    indicatorFrame = 0;
-    indicatorPlaced = false;
   };
 }
 
